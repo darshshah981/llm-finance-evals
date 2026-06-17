@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "overall": {
+      "glm-5.2": {
+        "pass": 1,
+        "score": 1.0,
+        "lat": 156098.6958749927,
+        "n": 2,
+        "wins": 0,
+        "ties": 0
+      },
+      "minimax-m3": {
+        "pass": 1,
+        "score": 1.0,
+        "lat": 117529.43108299951,
+        "n": 2,
+        "wins": 0,
+        "ties": 0
+      }
+    },
+    "by_family": {
+      "cash_conversion": {
+        "glm-5.2": {
+          "pass": 1,
+          "n": 1
+        },
+        "minimax-m3": {
+          "pass": 1,
+          "n": 1
+        }
+      },
+      "reconciliation": {
+        "glm-5.2": {
+          "pass": 0,
+          "n": 1
+        },
+        "minimax-m3": {
+          "pass": 0,
+          "n": 1
+        }
+      }
+    },
+    "by_tier": {
+      "easy": {
+        "glm-5.2": {
+          "pass": 1,
+          "n": 2
+        },
+        "minimax-m3": {
+          "pass": 1,
+          "n": 2
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "family": "cash_conversion",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 33.5, got 33.5, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 33.5, got 33.5, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 15430.867415998364,
+        "minimax-m3": 20323.771832998318
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'None'"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'None'"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 140667.82845899434,
+        "minimax-m3": 97205.65925000119
+      }
+    }
+  ]
+}

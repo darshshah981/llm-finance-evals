@@ -1,0 +1,92 @@
+# Quantitative reasoning: multi-step finance math. Each prompt asks for the
+# final number as ANSWER: <number>. Graded numerically with tolerance.
+category: reasoning
+defaults:
+  system: >
+    Solve the problem step by step, then put the final numeric answer alone on
+    the last line in the exact form: ANSWER: <number>. Use the same units as
+    requested (e.g., dollars, percent). Do not add units or commas to that
+    final number.
+
+evals:
+  - id: wacc
+    name: Weighted average cost of capital
+    tags: [valuation, math]
+    prompt: |
+      A firm has a market cap of $600M and $400M of debt (market values), with
+      $50M of cash. Its cost of equity is 11%, pre-tax cost of debt is 6%, and
+      the tax rate is 25%. Compute the WACC using NET debt weighting. Give the
+      answer as a percentage (e.g. ANSWER: 8.12).
+    grading:
+      type: numeric
+      expected: 8.61
+      tolerance: 0.3
+
+  - id: dcf_intrinsic
+    name: DCF intrinsic value per share
+    tags: [valuation, math]
+    prompt: |
+      Value a company with the following explicit forecast of unlevered free
+      cash flows (in $M): Year 1 = 50, Year 2 = 60, Year 3 = 70, Year 4 = 80,
+      Year 5 = 90. After Year 5 assume a terminal growth rate of 3% and a
+      discount rate (WACC) of 10%. Discount each cash flow at 10% and compute
+      the terminal value using the Gordon growth model, also discounted to
+      today. The company has 40M shares outstanding and $100M of net debt.
+      Compute intrinsic equity value per share in dollars.
+      Give the answer as ANSWER: <number> (dollars per share).
+    grading:
+      type: numeric
+      expected: 24.51
+      tolerance: 1.2
+
+  - id: diluted_eps
+    name: Diluted EPS with options
+    tags: [accounting, math]
+    prompt: |
+      A company has net income of $10,000,000 and 4,000,000 common shares
+      outstanding. It also has 1,000,000 outstanding employee stock options
+      with an exercise price of $20. The average market price over the period
+      was $40. Using the treasury stock method, compute diluted EPS in dollars.
+      Give the answer as ANSWER: <number>.
+    grading:
+      type: numeric
+      expected: 2.222
+      tolerance: 0.05
+
+  - id: bond_price
+    name: Price a fixed-coupon bond
+    tags: [fixed_income, math]
+    prompt: |
+      Price a $1,000 face value, 5% annual coupon, 5-year bond to yield 6%
+      (annual compounding). Compute the present value of the coupons plus the
+      present value of face, both discounted at 6%. Give the price as a dollar
+      amount: ANSWER: <number>.
+    grading:
+      type: numeric
+      expected: 957.88
+      tolerance: 0.5
+
+  - id: peg_ratio
+    name: PEG ratio
+    tags: [valuation, math]
+    prompt: |
+      A stock trades at $120 with forward EPS of $6.00 and forward EPS growth
+      of 12% per year. Compute the PEG ratio (P/E divided by growth %).
+      Express P/E to one decimal and the growth as 12 (not 0.12).
+      Give the answer as ANSWER: <number>.
+    grading:
+      type: numeric
+      expected: 1.667
+      tolerance: 0.05
+
+  - id: beta_capm
+    name: CAPM implied expected return
+    tags: [valuation, math]
+    prompt: |
+      The risk-free rate is 4.2% and the equity market risk premium is 5.5%.
+      A stock has a beta of 1.35. Using CAPM, compute the stock's expected
+      return as a percentage. Give the answer as ANSWER: <number> (percent).
+    grading:
+      type: numeric
+      expected: 11.625
+      tolerance: 0.15

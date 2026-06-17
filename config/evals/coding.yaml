@@ -1,0 +1,109 @@
+# Coding tasks: implement a python function. Graded by executing hidden unit tests.
+category: coding
+defaults:
+  system: >
+    You are an expert Python developer in a quantitative finance team. Return
+    ONLY a single self-contained python code block containing the requested
+    function(s). No prose, no imports unless needed. Keep it correct and simple.
+
+evals:
+  - id: irr
+    name: Internal Rate of Return
+    tags: [finance, math]
+    prompt: |
+      Implement `irr(cashflows, guess=0.1)` returning the Internal Rate of
+      Return as a float. `cashflows` is a list where index 0 is the t=0 outflow
+      (negative) and subsequent entries are period inflows. Use an iterative
+      root finder (Newton or bisection). Iterate to 1e-8 or 100 iterations.
+    grading:
+      type: unit_test
+      timeout: 15
+      test_code: |
+        import math
+        def approx(a, b, tol=1e-4):
+            return abs(a - b) <= tol
+        # normal project: -100, 30, 40, 50, 20  -> IRR ~ 0.1532
+        assert approx(irr([-100, 30, 40, 50, 20]), 0.1532, 1e-3), irr([-100, 30, 40, 50, 20])
+        # zero IRR when all inflows equal outflow in one period
+        assert approx(irr([-100, 100]), 0.0)
+        # classic textbook: -1000 then 1300 one period later -> 0.30
+        assert approx(irr([-1000, 1300]), 0.30, 1e-3)
+        print("irr ok")
+
+  - id: weighted_avg
+    name: Weighted average
+    tags: [math]
+    prompt: |
+      Implement `weighted_average(values, weights)` returning the weighted
+      average as a float. Lists are equal length. You may assume weights sum > 0.
+    grading:
+      type: unit_test
+      test_code: |
+        assert abs(weighted_average([10, 20, 30], [1, 2, 3]) - 23.3333333) < 1e-6
+        assert abs(weighted_average([5, 5], [0.5, 0.5]) - 5.0) < 1e-9
+        assert abs(weighted_average([100], [7]) - 100.0) < 1e-9
+        print("weighted_average ok")
+
+  - id: merge_ledgers
+    name: Merge two trade ledgers
+    tags: [data, etl]
+    prompt: |
+      Implement `merge_ledgers(a, b)` where `a` and `b` are lists of trade
+      dicts, each like {"trade_id": str, "desk": str, "notional": float,
+      "timestamp": str(ISO-8601)}. Merge into one list of dicts keyed by
+      `trade_id`: when the same id appears in both, keep the record with the
+      LATER timestamp. Return a list sorted by trade_id ascending.
+    grading:
+      type: unit_test
+      test_code: |
+        a = [{"trade_id": "T1", "desk": "EQ", "notional": 100.0, "timestamp": "2024-01-01T09:00:00"},
+             {"trade_id": "T2", "desk": "FI", "notional": 50.0,  "timestamp": "2024-01-01T09:00:00"}]
+        b = [{"trade_id": "T1", "desk": "EQ", "notional": 120.0, "timestamp": "2024-01-01T10:00:00"},
+             {"trade_id": "T3", "desk": "FX", "notional": 7.0,   "timestamp": "2024-01-01T08:00:00"}]
+        out = merge_ledgers(a, b)
+        ids = [r["trade_id"] for r in out]
+        assert ids == ["T1", "T2", "T3"], ids
+        t1 = [r for r in out if r["trade_id"] == "T1"][0]
+        assert t1["notional"] == 120.0, t1   # later timestamp wins
+        print("merge_ledgers ok")
+
+  - id: parse_accounting_amount
+    name: Parse accounting-style amounts
+    tags: [data, parsing]
+    prompt: |
+      Implement `parse_amount(s)` parsing finance/accounting formatted numbers
+      to float. Rules: strip a leading '$' or currency symbols; allow thousands
+      commas; a value wrapped in parentheses like "(1,234.56)" is NEGATIVE
+      (accounting convention for losses); a trailing '-' also means negative;
+      otherwise positive. Examples: "$1,234.56" -> 1234.56,
+      "(1,234.56)" -> -1234.56, "500-" -> -500.0, "USD 12,000.00" -> 12000.0.
+    grading:
+      type: unit_test
+      test_code: |
+        assert abs(parse_amount("$1,234.56") - 1234.56) < 1e-9
+        assert abs(parse_amount("(1,234.56)") - (-1234.56)) < 1e-9
+        assert abs(parse_amount("500-") - (-500.0)) < 1e-9
+        assert abs(parse_amount("USD 12,000.00") - 12000.0) < 1e-9
+        assert abs(parse_amount("0.00") - 0.0) < 1e-9
+        print("parse_amount ok")
+
+  - id: mom_growth
+    name: Month-over-month growth
+    tags: [time-series, math]
+    prompt: |
+      Implement `mom_growth(revenues)` where `revenues` is a list of monthly
+      revenue floats in chronological order. Return a list of month-over-month
+      growth rates (float) with length len(revenues). The first element is
+      None (no prior period). Growth rate = (cur - prev) / prev; use None when
+      prev == 0.
+    grading:
+      type: unit_test
+      test_code: |
+        out = mom_growth([100, 110, 121, 108.9])
+        assert out[0] is None
+        assert abs(out[1] - 0.10) < 1e-9
+        assert abs(out[2] - 0.10) < 1e-9
+        assert abs(out[3] - (-0.10)) < 1e-9
+        out2 = mom_growth([0, 50, 100])
+        assert out2[0] is None and out2[1] is None and abs(out2[2] - 1.0) < 1e-9
+        print("mom_growth ok")

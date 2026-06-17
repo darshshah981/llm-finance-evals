@@ -1,0 +1,1839 @@
+{
+  "summary": {
+    "overall": {
+      "glm-5.2": {
+        "pass": 48,
+        "score": 48.0,
+        "lat": 3201677.656956017,
+        "n": 72,
+        "wins": 5,
+        "ties": 2
+      },
+      "minimax-m3": {
+        "pass": 58,
+        "score": 59.18421052631579,
+        "lat": 3525559.1859989725,
+        "n": 72,
+        "wins": 2,
+        "ties": 2
+      }
+    },
+    "by_family": {
+      "board_variance_pack": {
+        "glm-5.2": {
+          "pass": 9,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 9,
+          "n": 9
+        }
+      },
+      "cash_conversion": {
+        "glm-5.2": {
+          "pass": 9,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 9,
+          "n": 9
+        }
+      },
+      "consolidation": {
+        "glm-5.2": {
+          "pass": 2,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 7,
+          "n": 9
+        }
+      },
+      "period_alignment": {
+        "glm-5.2": {
+          "pass": 8,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 8,
+          "n": 9
+        }
+      },
+      "reconciliation": {
+        "glm-5.2": {
+          "pass": 5,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 9,
+          "n": 9
+        }
+      },
+      "rolling_forecast": {
+        "glm-5.2": {
+          "pass": 0,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 0,
+          "n": 9
+        }
+      },
+      "share_rollforward": {
+        "glm-5.2": {
+          "pass": 9,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 9,
+          "n": 9
+        }
+      },
+      "variance_waterfall": {
+        "glm-5.2": {
+          "pass": 6,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 7,
+          "n": 9
+        }
+      }
+    },
+    "by_tier": {
+      "easy": {
+        "glm-5.2": {
+          "pass": 17,
+          "n": 24
+        },
+        "minimax-m3": {
+          "pass": 19,
+          "n": 24
+        }
+      },
+      "med": {
+        "glm-5.2": {
+          "pass": 17,
+          "n": 24
+        },
+        "minimax-m3": {
+          "pass": 20,
+          "n": 24
+        }
+      },
+      "hard": {
+        "glm-5.2": {
+          "pass": 14,
+          "n": 24
+        },
+        "minimax-m3": {
+          "pass": 19,
+          "n": 24
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "family": "board_variance_pack",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "A",
+        "reason": "Response 2 accurately cites all input figures, while Response 1 misstates the Facilities actual as $603,640 instead of $603,560."
+      },
+      "latencies": {
+        "glm-5.2": 22372.480749996612,
+        "minimax-m3": 16396.030999996583
+      }
+    },
+    {
+      "family": "board_variance_pack",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "tie",
+        "reason": "Both responses correctly identify variances, cite exact figures, provide plausible explanations, concise summaries, and concrete actions; minor formatting differences (numeric vs. string variance) do not clearly favor one over the other."
+      },
+      "latencies": {
+        "glm-5.2": 14186.405125001329,
+        "minimax-m3": 17051.10991699621
+      }
+    },
+    {
+      "family": "board_variance_pack",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "A",
+        "reason": "Response 1 cites variance figures with exact formatting from the input and provides more detailed, specific explanations and concrete actions."
+      },
+      "latencies": {
+        "glm-5.2": 33068.328624998685,
+        "minimax-m3": 21355.637540997122
+      }
+    },
+    {
+      "family": "board_variance_pack",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "A",
+        "reason": "Response 2 correctly calculates the total variance as $297,430, while Response 1 has a minor arithmetic error ($297,440), making it less accurate in citing exact figures."
+      },
+      "latencies": {
+        "glm-5.2": 30390.55466699938,
+        "minimax-m3": 30346.6984580009
+      }
+    },
+    {
+      "family": "board_variance_pack",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "B",
+        "reason": "Response 1 returns only JSON as instructed, while Response 2 includes a markdown code block, and both otherwise meet all content criteria equally."
+      },
+      "latencies": {
+        "glm-5.2": 40974.43125000427,
+        "minimax-m3": 31568.852791999234
+      }
+    },
+    {
+      "family": "board_variance_pack",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "tie",
+        "reason": "Both responses correctly identify largest absolute variances, cite exact figures, provide plausible explanations, concise exec summaries, and concrete actions; they are essentially equivalent in quality."
+      },
+      "latencies": {
+        "glm-5.2": 18506.284040995524,
+        "minimax-m3": 35293.38662500231
+      }
+    },
+    {
+      "family": "board_variance_pack",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "A",
+        "reason": "Response 2's exec summary is accurate while Response 1 incorrectly states that six departments were within or below plan, overlooking Sales' overrun."
+      },
+      "latencies": {
+        "glm-5.2": 17485.867707997386,
+        "minimax-m3": 18235.96283299412
+      }
+    },
+    {
+      "family": "board_variance_pack",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "B",
+        "reason": "Response 1 adheres to the required JSON shape with variance as a number, while Response 2 uses a string with extra text, deviating from the specified format."
+      },
+      "latencies": {
+        "glm-5.2": 33078.114541000105,
+        "minimax-m3": 30064.251542004058
+      }
+    },
+    {
+      "family": "board_variance_pack",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "json_facts",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "all facts present"
+        }
+      },
+      "pairwise": {
+        "winner": "A",
+        "reason": "Response 1 provides a more insightful exec summary and more specific recommended actions with timelines, while both correctly cite figures and rank drivers."
+      },
+      "latencies": {
+        "glm-5.2": 22825.938708003378,
+        "minimax-m3": 22129.73695799883
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 33.5, got 33.5, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 33.5, got 33.5, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 18259.777457999007,
+        "minimax-m3": 25712.560667001526
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 43.7, got 43.7, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 43.7, got 43.7, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 12618.044333001308,
+        "minimax-m3": 16755.979792003927
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 55.7, got 55.7, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 55.7, got 55.7, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 11412.52870799508,
+        "minimax-m3": 47552.53924999852
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 58.9, got 58.9, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 58.9, got 58.9, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 21645.869583000604,
+        "minimax-m3": 59470.22908400686
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 49.6, got 49.6, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 49.6, got 49.6, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 17115.827792003984,
+        "minimax-m3": 13521.707790998335
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 38.8, got 38.8, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 38.8, got 38.8, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 54797.26266699436,
+        "minimax-m3": 33877.00991699967
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 52.3, got 52.3, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 52.3, got 52.3, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 29737.848459000816,
+        "minimax-m3": 53135.813542001415
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 42.6, got 42.6, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 42.6, got 42.6, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 27891.963458001555,
+        "minimax-m3": 35538.47708400281
+      }
+    },
+    {
+      "family": "cash_conversion",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 34.4, got 34.4, threshold 0.3"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 34.4, got 34.4, threshold 0.3"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 18840.27849999984,
+        "minimax-m3": 28193.623207997007
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'consolidated.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 6408.564500001376,
+        "minimax-m3": 29477.98066699761
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'consolidated.csv'"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "5 mismatched, e.g. [(('consulting',), 'amount_usd: exp 2204606.1 got 2196704.1'), (('rent',), 'amount_usd: exp 1878956.9 got 1876613.1'), (('revenue',), 'amount_usd: exp 2030622.8 got 2028756.9')]"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 7485.96583300241,
+        "minimax-m3": 54496.98358299793
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'consolidated.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 8760.625374998199,
+        "minimax-m3": 33997.968417002994
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'consolidated.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 9632.398083995213,
+        "minimax-m3": 44156.0926250022
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 25461.48499999981,
+        "minimax-m3": 35532.62966699549
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 110975.19575000479,
+        "minimax-m3": 36488.76941599883
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "5 mismatched, e.g. [(('consulting',), 'amount_usd: exp 4587809.2 got 4597399.30'), (('rent',), 'amount_usd: exp 4668022.9 got 4687073.40'), (('revenue',), 'amount_usd: exp 5663157.1 got 5689866.00')]"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 143544.2547079947,
+        "minimax-m3": 42478.01158400398
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'consolidated.csv'"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "5 mismatched, e.g. [(('consulting',), 'amount_usd: exp 5347546.7 got 5360816.9'), (('rent',), 'amount_usd: exp 4559183.5 got 4559381.2'), (('revenue',), 'amount_usd: exp 5837971.7 got 5845910.9')]"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 6960.251374999643,
+        "minimax-m3": 86461.5636669987
+      }
+    },
+    {
+      "family": "consolidation",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "5 mismatched, e.g. [(('consulting',), 'amount_usd: exp 4120506.3 got 4111107.4'), (('rent',), 'amount_usd: exp 5818523.0 got 5793743.9'), (('revenue',), 'amount_usd: exp 6198767.9 got 6175685.8')]"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "5/5 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 65614.28891700052,
+        "minimax-m3": 39973.00033299689
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'totals.csv'"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 86900.48387500428,
+        "minimax-m3": 21158.316916997137
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 52076.754583002185,
+        "minimax-m3": 41493.03774999862
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 44091.502457995375,
+        "minimax-m3": 34048.34841700358
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 50237.64704199857,
+        "minimax-m3": 41000.096208001196
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'totals.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 8368.150916998275,
+        "minimax-m3": 32166.118499997538
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 39359.89183300262,
+        "minimax-m3": 62636.13683299627
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 52789.41191600461,
+        "minimax-m3": 31187.30229100038
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 41496.887916997366,
+        "minimax-m3": 30672.78250000527
+      }
+    },
+    {
+      "family": "period_alignment",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "30/30 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 84252.99733399879,
+        "minimax-m3": 27596.232500000042
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 76671.39499999757,
+        "minimax-m3": 37447.40420799644
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 93701.9388339977,
+        "minimax-m3": 43618.666709000536
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'variance.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 9159.792958002072,
+        "minimax-m3": 70265.39420899644
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "74/74 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "74/74 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 102527.89337499416,
+        "minimax-m3": 35068.20054200216
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 49128.504583000904,
+        "minimax-m3": 63036.905417000526
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "74/74 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "74/74 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 119029.4324580027,
+        "minimax-m3": 40536.676208001154
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'variance.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 5530.762583002797,
+        "minimax-m3": 45201.303707995976
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'variance.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 9438.725000007253,
+        "minimax-m3": 30701.848874996358
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'variance.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "75/75 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 4680.133207999461,
+        "minimax-m3": 39499.76104199595
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4195.0, got 3739.0, threshold 20.975"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4195.0, got 3738.96, threshold 20.975"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 13145.410249999259,
+        "minimax-m3": 19065.62687499536
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4935.0, got 4519.14, threshold 24.675"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4935.0, got 4519.14, threshold 24.675"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 11964.123917001416,
+        "minimax-m3": 36675.69462499523
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 2935.0, got 2630.42, threshold 14.675"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 2935.0, got 2630.42, threshold 14.675"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 15646.714290996897,
+        "minimax-m3": 24626.512916998763
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4421.0, got 4091.0, threshold 22.105"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4421.0, got 4147.75, threshold 22.105"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 49060.18100000074,
+        "minimax-m3": 227240.33683300513
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 5202.0, got 4945.35, threshold 26.01"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "TimeoutExpired: Command '['opencode', 'run', '-m', 'opencode-go/minimax-m3', '--format', 'json', 'You are FP&A. Forecast precisely from the stated rules. Show your work, then put the final number alone on the last line as ANSWER: <number> (in the requested units).\\n\\nForecast the next 3 months of revenue and report their SUM (in $K).\\n\\nActuals (in $K), oldest to newest: [1588, 1560, 1533, 1506, 1480, 1454]\\nAssumed monthly growth: 0.0178 (i.e. next = prior * (1 + 0.0178)).\\nSeasonality index by calendar month (Jan..Dec): [0.88, 0.896, 0.94, 1.0, 1.06, 1.104, 1.12, 1.104, 1.06, 1.0, 0.94, 0.896]; multiply each forecast month by its index.\\n\\nReport the SUM of the 3 forecast months in $K. Last line: ANSWER: <number>  (Difficulty: med.)']' timed out after 240 seconds"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 226185.7544999948,
+        "minimax-m3": 240022.350291998
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 3093.0, got 2382.56, threshold 15.465"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "TimeoutExpired: Command '['opencode', 'run', '-m', 'opencode-go/minimax-m3', '--format', 'json', 'You are FP&A. Forecast precisely from the stated rules. Show your work, then put the final number alone on the last line as ANSWER: <number> (in the requested units).\\n\\nForecast the next 3 months of revenue and report their SUM (in $K).\\n\\nActuals (in $K), oldest to newest: [936, 916, 896, 877, 858, 839]\\nAssumed monthly growth: 0.0222 (i.e. next = prior * (1 + 0.0222)).\\nSeasonality index by calendar month (Jan..Dec): [0.88, 0.896, 0.94, 1.0, 1.06, 1.104, 1.12, 1.104, 1.06, 1.0, 0.94, 0.896]; multiply each forecast month by its index.\\n\\nReport the SUM of the 3 forecast months in $K. Last line: ANSWER: <number>  (Difficulty: med.)']' timed out after 240 seconds"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 59894.00070800184,
+        "minimax-m3": 240016.61104199593
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4855.0, got 4565.45, threshold 24.275000000000002"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4855.0, got 3448.23, threshold 24.275000000000002"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 49277.42829199997,
+        "minimax-m3": 166861.0722079975
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "TimeoutExpired: Command '['opencode', 'run', '-m', 'zai-coding-plan/glm-5.2', '--format', 'json', 'You are FP&A. Forecast precisely from the stated rules. Show your work, then put the final number alone on the last line as ANSWER: <number> (in the requested units).\\n\\nForecast the next 3 months of revenue and report their SUM (in $K).\\n\\nActuals (in $K), oldest to newest: [1588, 1560, 1533, 1506, 1480, 1454]\\nAssumed monthly growth: 0.0178 (i.e. next = prior * (1 + 0.0178)).\\nSeasonality index by calendar month (Jan..Dec): [0.88, 0.896, 0.94, 1.0, 1.06, 1.104, 1.12, 1.104, 1.06, 1.0, 0.94, 0.896]; multiply each forecast month by its index.\\nAcquisition step-up: from the 2ND forecast month onward, apply an additional factor of (1 + 0.132).\\n\\nReport the SUM of the 3 forecast months in $K. Last line: ANSWER: <number>  (Difficulty: hard.)']' timed out after 240 seconds"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "TimeoutExpired: Command '['opencode', 'run', '-m', 'opencode-go/minimax-m3', '--format', 'json', 'You are FP&A. Forecast precisely from the stated rules. Show your work, then put the final number alone on the last line as ANSWER: <number> (in the requested units).\\n\\nForecast the next 3 months of revenue and report their SUM (in $K).\\n\\nActuals (in $K), oldest to newest: [1588, 1560, 1533, 1506, 1480, 1454]\\nAssumed monthly growth: 0.0178 (i.e. next = prior * (1 + 0.0178)).\\nSeasonality index by calendar month (Jan..Dec): [0.88, 0.896, 0.94, 1.0, 1.06, 1.104, 1.12, 1.104, 1.06, 1.0, 0.94, 0.896]; multiply each forecast month by its index.\\nAcquisition step-up: from the 2ND forecast month onward, apply an additional factor of (1 + 0.132).\\n\\nReport the SUM of the 3 forecast months in $K. Last line: ANSWER: <number>  (Difficulty: hard.)']' timed out after 240 seconds"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 240014.47233300132,
+        "minimax-m3": 240025.52599999763
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 3364.0, got 2599.07, threshold 16.82"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 3364.0, got 2599.07, threshold 16.82"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 208122.60783400416,
+        "minimax-m3": 51013.861166000424
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 112.0, got 112.0, threshold 0.56"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 112.0, got 112.0, threshold 0.56"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 5313.963749998948,
+        "minimax-m3": 7870.516208000481
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 294.0, got 294.0, threshold 1.47"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 294.0, got 294.0, threshold 1.47"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 5817.059832996165,
+        "minimax-m3": 5819.202582999424
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 272.0, got 272.0, threshold 1.36"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 272.0, got 272.0, threshold 1.36"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 5133.84845800465,
+        "minimax-m3": 4646.915416000411
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 123.95, got 123.95, threshold 0.61975"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 123.95, got 123.95, threshold 0.61975"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 10052.821750003204,
+        "minimax-m3": 9220.524000003934
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 300.09, got 300.1, threshold 1.5004499999999998"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 300.09, got 300.1, threshold 1.5004499999999998"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 10519.266292001703,
+        "minimax-m3": 9159.629082998435
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 275.19, got 275.19, threshold 1.37595"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 275.19, got 275.19, threshold 1.37595"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 9390.453334002814,
+        "minimax-m3": 11291.393459003302
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 8.15, got 8.15, threshold 0.05"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 8.15, got 8.15, threshold 0.05"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 26188.66487500054,
+        "minimax-m3": 25428.251625002304
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 3.79, got 3.79, threshold 0.05"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 3.79, got 3.79, threshold 0.05"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 23129.326665999542,
+        "minimax-m3": 22681.946500000777
+      }
+    },
+    {
+      "family": "share_rollforward",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 2.67, got 2.67, threshold 0.05"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 2.67, got 2.67, threshold 0.05"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 15862.940125000023,
+        "minimax-m3": 55704.80654200219
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "4/4 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "4/4 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 33470.3567500037,
+        "minimax-m3": 43791.96779099584
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "4/4 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "4/4 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 50084.051167003054,
+        "minimax-m3": 25441.894709001645
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "4/4 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "4/4 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 32140.83925000159,
+        "minimax-m3": 44697.162916003435
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "9/9 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "9/9 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 69259.27816700278,
+        "minimax-m3": 39120.129415998235
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'bridge.csv'"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "9/9 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 10072.609000002558,
+        "minimax-m3": 32081.347375002224
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'bridge.csv'"
+        },
+        "minimax-m3": {
+          "score": 0.5,
+          "passed": false,
+          "detail": "missing 3 keys, e.g. [('0', 'gadget'), ('0', 'sprocket'), ('0', 'widget')]; 3 mismatched, e.g. [(('north-america', 'gadget'), 'act_rev: exp 0.0 got 77895; variance: exp -86784.0 got -8889; volume_eff: exp -86784.0 got -12928'), (('north-america', 'sprocket'), 'act_rev: exp 0.0 got 71872; variance: exp -49929.0 got 21943; volume_eff: exp -49929.0 got 7344'), (('north-america', 'widget'), 'act_rev: exp 0.0 got 740; variance: exp -12155.0 got -11415; volume_eff: exp -12155.0 got -11305')]"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 6082.786417005991,
+        "minimax-m3": 111535.98233299999
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "16/16 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "16/16 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 49128.31316599477,
+        "minimax-m3": 47048.14566599816
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "16/16 matched"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "16/16 matched"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 197139.43137499882,
+        "minimax-m3": 43520.38054199511
+      }
+    },
+    {
+      "family": "variance_waterfall",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "agent did not produce 'bridge.csv'"
+        },
+        "minimax-m3": {
+          "score": 0.6842105263157895,
+          "passed": false,
+          "detail": "missing 3 keys, e.g. [('0', 'doohickey'), ('0', 'gadget'), ('0', 'sprocket')]; 3 mismatched, e.g. [(('north-america', 'doohickey'), 'act_rev: exp 0.0 got 86220.0; variance: exp -59220.0 got 27000.0; volume_eff: exp -59220.0 got 7840.0'), (('north-america', 'gadget'), 'act_rev: exp 0.0 got 77895.0; variance: exp -86784.0 got -8889.0; volume_eff: exp -86784.0 got -12928.0'), (('north-america', 'sprocket'), 'act_rev: exp 0.0 got 71872.0; variance: exp -49929.0 got 21943.0; volume_eff: exp -49929.0 got 7344.0')]"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 10087.811666999187,
+        "minimax-m3": 74354.25708300318
+      }
+    }
+  ]
+}

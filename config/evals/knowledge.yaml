@@ -1,0 +1,87 @@
+# Finance knowledge / explanation tasks. Rubric-graded by an LLM judge.
+category: knowledge
+defaults:
+  system: >
+    You are a CFA-level finance expert answering concisely for a working
+    investment professional. Be precise, correct, and practical. 3-6 sentences
+    unless asked otherwise.
+
+evals:
+  - id: duration_vs_dv01
+    name: Modified duration vs DV01
+    tags: [fixed_income]
+    prompt: |
+      Explain the difference between modified duration and DV01, and how each
+      relates to a bond's price sensitivity to interest rates. Include the
+      approximate directional effect of a +1bp and +100bp yield move.
+    grading:
+      type: rubric
+      pass_at: 0.75
+      criteria:
+        - "Correctly defines modified duration as % price change for a 1% yield change (or price sensitivity per unit yield)."
+        - "Correctly defines DV01 as the absolute $ price change for a 1bp yield change (a.k.a. PV01)."
+        - "Notes the relationship DV01 ~ Modified_Duration * Price * 0.0001."
+        - "Gets the direction right: higher yields -> lower price (inverse)."
+
+  - id: lb_waterfall
+    name: Leveraged buyout claims waterfall
+    tags: [credit, lbo]
+    prompt: |
+      Describe the order of claims in a typical leveraged buyout capital
+      structure waterfall on bankruptcy/liquidation, from most to least senior.
+      Mention at least: revolver, first-lien term loan, second lien,
+      unsecured/mezzanine, preferred equity, common equity.
+    grading:
+      type: rubric
+      pass_at: 0.75
+      criteria:
+        - "Ranks secured debt (revolver, first-lien) above unsecured."
+        - "Places second lien / subordinated debt correctly between first-lien and unsecured."
+        - "Places mezzanine/preferred above common equity."
+        - "Common equity last / most residual."
+
+  - id: cap_structure_tiers
+    name: Senior secured vs subordinated vs mezzanine
+    tags: [credit]
+    prompt: |
+      Distinguish senior secured, senior unsecured, subordinated, and
+      mezzanine debt. For each, note collateral position, typical cost of
+      capital, and where it sits in priority of payment.
+    grading:
+      type: rubric
+      pass_at: 0.7
+      criteria:
+        - "Senior secured is collateralized and highest priority."
+        - "Senior unsecured has no collateral but still senior-ranking contractually."
+        - "Subordinated explicitly lower priority than senior."
+        - "Mezzanine often has equity-like features (warrants, PIK) and sits near bottom of debt stack."
+
+  - id: accrual_vs_cash
+    name: Accrual vs cash accounting
+    tags: [accounting]
+    prompt: |
+      Explain the core difference between accrual and cash accounting, and why
+      accrual is required under US GAAP/IFRS for most public companies. Give
+      one example where revenue recognition timing differs sharply.
+    grading:
+      type: rubric
+      pass_at: 0.7
+      criteria:
+        - "Cash = recognized when cash moves; accrual = matched to when earned/incurred."
+        - "Mentions matching principle / revenue recognition."
+        - "Gives a concrete timing-difference example (e.g., prepaid, deferred revenue, AR)."
+
+  - id: working_capital_signal
+    name: Working capital as a quality signal
+    tags: [fundamentals]
+    prompt: |
+      Why do analysts watch changes in working capital (receivables, inventory,
+      payables) closely when assessing earnings quality? Describe one red flag
+      where reported earnings grow but underlying quality deteriorates.
+    grading:
+      type: rubric
+      pass_at: 0.7
+      criteria:
+        - "Connects WC growth to cash conversion / divergence of accruals from cash."
+        - "Identifies AR growing faster than revenue (channel stuffing / collection risk) or inventory build as a red flag."
+        - "Mentions that cash flow from operations lagging net income is a warning."

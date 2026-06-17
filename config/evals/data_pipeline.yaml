@@ -1,0 +1,121 @@
+# Data pipeline tasks: pandas/polars transforms, SQL, ETL. Mix of executable
+# unit tests and rubric/contains grading.
+category: data_pipeline
+defaults:
+  system: >
+    You are a senior data engineer on a buy-side analytics team. When asked
+    for code, return ONLY a single self-contained python code block using
+    pandas (already imported as `pd`) unless told otherwise. When asked for
+    SQL, return ONLY the SQL query in a ```sql block.
+
+evals:
+  - id: pivot_notional
+    name: Pivot notional by desk x day
+    tags: [pandas, etl]
+    prompt: |
+      Assume a DataFrame `df` with columns: ["desk" (str), "date" (str
+      YYYY-MM-DD), "notional" (float)] representing trades. Write a function
+      `pivot_notional(df)` returning a DataFrame with desks as rows, dates as
+      columns, and summed notional as values, with rows/columns sorted.
+    grading:
+      type: unit_test
+      test_code: |
+        import pandas as pd
+        df = pd.DataFrame({
+            "desk": ["EQ", "EQ", "FI", "FX"],
+            "date": ["2024-01-01", "2024-01-02", "2024-01-01", "2024-01-02"],
+            "notional": [100.0, 50.0, 200.0, 10.0],
+        })
+        out = pivot_notional(df)
+        assert list(out.index) == ["EQ", "FI", "FX"], list(out.index)
+        assert list(out.columns) == ["2024-01-01", "2024-01-02"], list(out.columns)
+        assert abs(out.loc["EQ", "2024-01-02"] - 50.0) < 1e-9
+        assert abs(out.loc["FI", "2024-01-01"] - 200.0) < 1e-9
+        print("pivot_notional ok")
+
+  - id: fwd_fill_prices
+    name: Forward-fill missing prices
+    tags: [pandas, time-series]
+    prompt: |
+      Assume a DataFrame `df` with columns ["ts" (datetime), "price" (float)]
+      sorted ascending by ts, where some prices are NaN. Write
+      `fill_prices(df)` returning a new DataFrame with NaN prices replaced by
+      the most recent prior valid price (forward fill). Leading NaNs (no prior
+      valid price) must remain NaN.
+    grading:
+      type: unit_test
+      test_code: |
+        import pandas as pd, numpy as np
+        df = pd.DataFrame({
+            "ts": pd.to_datetime(["2024-01-01","2024-01-02","2024-01-03","2024-01-04","2024-01-05"]),
+            "price": [10.0, np.nan, 12.0, np.nan, np.nan],
+        })
+        out = fill_prices(df)
+        assert abs(out.loc[1, "price"] - 10.0) < 1e-9
+        assert abs(out.loc[3, "price"] - 12.0) < 1e-9
+        assert abs(out.loc[4, "price"] - 12.0) < 1e-9
+        print("fill_prices ok")
+
+  - id: returns_from_prices
+    name: Simple and log returns
+    tags: [pandas, time-series, math]
+    prompt: |
+      Assume a Series `prices` (float) indexed in time order. Write
+      `returns(prices)` returning a tuple `(simple, log)` of two pandas Series:
+      `simple` = pct change (cur/prev - 1), `log` = ln(cur/prev). Both have the
+      same index as `prices`; the first value is NaN.
+    grading:
+      type: unit_test
+      test_code: |
+        import pandas as pd, numpy as np
+        prices = pd.Series([100.0, 110.0, 99.0, 108.9])
+        simple, log = returns(prices)
+        assert np.isnan(simple.iloc[0])
+        assert abs(simple.iloc[1] - 0.10) < 1e-9
+        assert abs(log.iloc[1] - np.log(1.10)) < 1e-9
+        assert abs(simple.iloc[2] - (-0.10)) < 1e-9
+        print("returns ok")
+
+  - id: sql_ytd_pnl
+    name: "SQL: running YTD P&L by desk"
+    tags: [sql]
+    prompt: |
+      Table `realized_pnl(desk VARCHAR, as_of_date DATE, pnl NUMERIC)` holds
+      daily realized P&L. Write a SQL query returning, per desk and date, the
+      day's pnl and the running YEAR-TO-DATE sum of pnl (resetting each
+      calendar year), ordered by desk, as_of_date. Standard/PostgreSQL dialect.
+    grading:
+      type: contains
+      expected:
+        - "over"
+        - "partition by"
+        - "order by"
+        - "sum"
+        - "year"
+
+  - id: dedupe_and_flag
+    name: Dedupe trades and flag amendments
+    tags: [pandas, etl]
+    prompt: |
+      DataFrame `df` has columns ["trade_id","version","status","notional"].
+      The same trade_id can appear multiple times with increasing `version`.
+      Write `latest_with_flag(df)` returning one row per trade_id: the
+      highest-version row, plus a boolean column `amended` that is True if the
+      trade had more than one version. Reset the index.
+    grading:
+      type: unit_test
+      test_code: |
+        import pandas as pd
+        df = pd.DataFrame({
+            "trade_id": ["A","A","B","C","C","C"],
+            "version":  [1,2,1,1,2,3],
+            "status":   ["NEW","AMEND","NEW","NEW","AMEND","AMEND"],
+            "notional": [10.0,12.0,5.0,7.0,7.0,9.0],
+        })
+        out = latest_with_flag(df)
+        assert set(out["trade_id"]) == {"A","B","C"}
+        a = out.set_index("trade_id").loc["A"]
+        assert a["version"] == 2 and a["amended"] == True
+        b = out.set_index("trade_id").loc["B"]
+        assert b["version"] == 1 and b["amended"] == False
+        print("latest_with_flag ok")

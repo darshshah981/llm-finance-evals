@@ -1,0 +1,276 @@
+{
+  "summary": {
+    "overall": {
+      "glm-5.2": {
+        "pass": 3,
+        "score": 3.0,
+        "lat": 645622.9199579903,
+        "n": 9,
+        "wins": 0,
+        "ties": 0
+      },
+      "minimax-m3": {
+        "pass": 3,
+        "score": 3.0,
+        "lat": 808260.5132070167,
+        "n": 9,
+        "wins": 0,
+        "ties": 0
+      }
+    },
+    "by_family": {
+      "rolling_forecast": {
+        "glm-5.2": {
+          "pass": 3,
+          "n": 9
+        },
+        "minimax-m3": {
+          "pass": 3,
+          "n": 9
+        }
+      }
+    },
+    "by_tier": {
+      "easy": {
+        "glm-5.2": {
+          "pass": 3,
+          "n": 3
+        },
+        "minimax-m3": {
+          "pass": 3,
+          "n": 3
+        }
+      },
+      "med": {
+        "glm-5.2": {
+          "pass": 0,
+          "n": 3
+        },
+        "minimax-m3": {
+          "pass": 0,
+          "n": 3
+        }
+      },
+      "hard": {
+        "glm-5.2": {
+          "pass": 0,
+          "n": 3
+        },
+        "minimax-m3": {
+          "pass": 0,
+          "n": 3
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "family": "rolling_forecast",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 4195.0, got 4194.55, threshold 20.975"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 4195.0, got 4194.55, threshold 20.975"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 11037.527874999796,
+        "minimax-m3": 19188.85462500475
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "easy",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 4935.0, got 4935.62, threshold 24.675"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 4935.0, got 4935.62, threshold 24.675"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 17322.91854199866,
+        "minimax-m3": 23514.387916999112
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "easy",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 2935.0, got 2934.53, threshold 14.675"
+        },
+        "minimax-m3": {
+          "score": 1.0,
+          "passed": true,
+          "detail": "exp 2935.0, got 2934.53, threshold 14.675"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 12803.593249998812,
+        "minimax-m3": 15687.46912500501
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "med",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4421.0, got 4589.7, threshold 22.105"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4421.0, got 4653.15, threshold 22.105"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 54321.40483299736,
+        "minimax-m3": 72681.05183300213
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "med",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 5202.0, got 5401.11, threshold 26.01"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 5202.0, got 5401.11, threshold 26.01"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 33527.15208299924,
+        "minimax-m3": 154590.0850839971
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "med",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 3093.0, got 3211.04, threshold 15.465"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "TimeoutExpired: Command '['opencode', 'run', '-m', 'opencode-go/minimax-m3', '--format', 'json', 'You are FP&A. Forecast precisely from the stated rules. Show your work, then put the final number alone on the last line as ANSWER: <number> (in the requested units).\\n\\nForecast the next 3 months of revenue and report their SUM (in $K).\\n\\nActuals (in $K), oldest to newest: [839, 858, 877, 896, 916, 936]\\nAssumed monthly growth: 0.0222 (i.e. next = prior * (1 + 0.0222)).\\nSeasonality index by calendar month (Jan..Dec): [0.88, 0.896, 0.94, 1.0, 1.06, 1.104, 1.12, 1.104, 1.06, 1.0, 0.94, 0.896]; multiply each forecast month by its index.\\n\\nReport the SUM of the 3 forecast months in $K. Last line: ANSWER: <number>  (Difficulty: med.)']' timed out after 240 seconds"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 160384.6418749963,
+        "minimax-m3": 240015.45345799968
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "hard",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4855.0, got 5045.6, threshold 24.275000000000002"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 4855.0, got 5045.6, threshold 24.275000000000002"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 164417.64287499973,
+        "minimax-m3": 129593.94729100313
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "hard",
+      "seed": 1,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 5653.0, got 5875.11, threshold 28.265"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 5653.0, got 6140.31, threshold 28.265"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 76687.11574999907,
+        "minimax-m3": 77467.42791600263
+      }
+    },
+    {
+      "family": "rolling_forecast",
+      "difficulty": "hard",
+      "seed": 2,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 3364.0, got 3495.59, threshold 16.82"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "exp 3364.0, got 3495.59, threshold 16.82"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 115120.92287500127,
+        "minimax-m3": 75521.83595800307
+      }
+    }
+  ]
+}

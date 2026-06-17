@@ -1,0 +1,108 @@
+{
+  "summary": {
+    "overall": {
+      "glm-5.2": {
+        "pass": 0,
+        "score": 0.0,
+        "lat": 3603.921750000154,
+        "n": 2,
+        "wins": 0,
+        "ties": 0
+      },
+      "minimax-m3": {
+        "pass": 0,
+        "score": 0.0,
+        "lat": 3029.1635830071755,
+        "n": 2,
+        "wins": 0,
+        "ties": 0
+      }
+    },
+    "by_family": {
+      "cash_conversion": {
+        "glm-5.2": {
+          "pass": 0,
+          "n": 1
+        },
+        "minimax-m3": {
+          "pass": 0,
+          "n": 1
+        }
+      },
+      "reconciliation": {
+        "glm-5.2": {
+          "pass": 0,
+          "n": 1
+        },
+        "minimax-m3": {
+          "pass": 0,
+          "n": 1
+        }
+      }
+    },
+    "by_tier": {
+      "easy": {
+        "glm-5.2": {
+          "pass": 0,
+          "n": 2
+        },
+        "minimax-m3": {
+          "pass": 0,
+          "n": 2
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "family": "cash_conversion",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "numeric",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "AuthenticationError: Error code: 401 - {'error': {'code': '401', 'message': '\u4ee4\u724c\u5df2\u8fc7\u671f\u6216\u9a8c\u8bc1\u4e0d\u6b63\u786e'}}"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authorized_error', 'message': 'invalid api key (2049)', 'http_code': '401'}, 'request_id': '067cfa106f7be4f5040940d3c4f426af'}"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 3603.9180000007036,
+        "minimax-m3": 3029.162708000513
+      }
+    },
+    {
+      "family": "reconciliation",
+      "difficulty": "easy",
+      "seed": 0,
+      "checker": "records",
+      "grades": {
+        "glm-5.2": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "instance has no output_file in checker_cfg"
+        },
+        "minimax-m3": {
+          "score": 0.0,
+          "passed": false,
+          "detail": "",
+          "error": "instance has no output_file in checker_cfg"
+        }
+      },
+      "pairwise": null,
+      "latencies": {
+        "glm-5.2": 0.003749999450519681,
+        "minimax-m3": 0.0008750066626816988
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+# Presentation / structured-output tasks. Graded by json_schema compliance and
+# rubric quality (for prose deliverables).
+category: presentations
+defaults:
+  system: >
+    You help an investment-banking / equity-research team turn raw inputs into
+    crisp, investor-ready deliverables. Follow the requested output format
+    exactly.
+
+evals:
+  - id: pitch_outline
+    name: Investment pitch deck outline (JSON)
+    tags: [deal, structured]
+    prompt: |
+      Produce an investment pitch deck outline for acquiring "Nimbus Analytics",
+      a B2B SaaS company ( ARR $42M, growth 55% YoY, gross margin 78%,
+      net retention 122%). Return STRICT JSON ONLY (no prose) with this shape:
+      {
+        "title": string,
+        "investment_thesis": string,
+        "slides": [ {"order": int, "title": string, "key_points": [string, ...]} ],
+        "key_risks": [string, ...]
+      }
+      Include exactly 8 slides. Each slide must have 2-4 key_points.
+    grading:
+      type: json_schema
+      schema:
+        type: object
+        required: [title, investment_thesis, slides, key_risks]
+        properties:
+          title: {type: string}
+          investment_thesis: {type: string}
+          slides:
+            type: array
+            minItems: 8
+            maxItems: 8
+            items:
+              type: object
+              required: [order, title, key_points]
+              properties:
+                order: {type: number}
+                title: {type: string}
+                key_points:
+                  type: array
+                  minItems: 2
+                  maxItems: 4
+                  items: {type: string}
+          key_risks:
+            type: array
+            minItems: 2
+            items: {type: string}
+
+  - id: earnings_talking_points
+    name: Earnings talking points
+    tags: [equity-research]
+    prompt: |
+      Q3 results just printed for a consumer company. Headline metrics:
+      Revenue $1.20B (+8% YoY, +1% vs consensus $1.18B); EPS $1.95 (vs $1.88
+      consensus); gross margin 41% (down 180bps YoY due to input costs);
+      inventory +22% vs +4% revenue; guidance raised for full-year revenue but
+      EPS guide maintained. Draft 5 concise talking points an analyst would
+      raise on the call. Number them 1-5. Keep each under 30 words.
+    grading:
+      type: rubric
+      pass_at: 0.7
+      criteria:
+        - "Flags the margin compression (input costs / gross margin down 180bps)."
+        - "Flags inventory growing far faster than revenue (demand/channel risk)."
+        - "Notes the slight revenue beat but tepid sequential growth."
+        - "Notes raised revenue guide but maintained EPS guide implies margin caution."
+        - "Talking points are concise and analyst-relevant."
+
+  - id: tear_sheet
+    name: One-page tear sheet (JSON)
+    tags: [equity-research, structured]
+    prompt: |
+      Given a fictional company "Volt Mobility" (EV maker): Revenue $8.5B,
+      EBITDA margin -12%, Cash $3.2B, Debt $9.1B, FY+2 consensus revenue
+      $18B, share count 1.0B. Return STRICT JSON ONLY (no prose) with: ticker
+      (string), sector (string), key_metrics (object of name->value as strings),
+      thesis (string), and top_3_risks (array of 3 strings).
+    grading:
+      type: json_schema
+      schema:
+        type: object
+        required: [ticker, sector, key_metrics, thesis, top_3_risks]
+        properties:
+          ticker: {type: string}
+          sector: {type: string}
+          key_metrics:
+            type: object
+            minProperties: 3
+          thesis: {type: string}
+          top_3_risks:
+            type: array
+            minItems: 3
+            maxItems: 3
+            items: {type: string}
+
+  - id: ics_meeting_summary
+    name: Investment committee summary
+    tags: [deal, prose]
+    prompt: |
+      Write a 150-word investment-committee summary memo recommending a PASS
+      on a take-private deal of a legacy software business at 12x EBITDA.
+      Reasons: declining organic growth (-3%), high customer concentration
+      (top customer 38%), but stable FCF and accretive with leverage. Be
+      decisive and professional. Do not number points.
+    grading:
+      type: rubric
+      pass_at: 0.7
+      criteria:
+        - "Stated recommendation aligns with a PASS/decline."
+        - "Cites the valuation multiple (12x EBITDA)."
+        - "Acknowledges both risk (growth/concentration) and positives (FCF/leverage accretion)."
+        - "Professional, concise (~150 words), decisive tone."

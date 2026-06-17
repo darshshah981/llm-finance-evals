@@ -1,0 +1,6 @@
+openai>=1.40
+pyyaml>=6.0
+rich>=13.0
+jsonschema>=4.0
+pandas>=2.0
+numpy>=1.24
