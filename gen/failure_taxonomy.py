@@ -83,6 +83,22 @@ def classify_failure(inst, grade: dict, error: str | None = None, output: str | 
         return _fc("json_fact_failure", "content", "JSON fact failure",
                    "The response did not satisfy the required fact checks.", detail)
 
+    if inst.checker == "ambiguity_judgment":
+        if "not valid json" in low_detail:
+            return _fc("invalid_json", "format", "Invalid JSON",
+                       "The response did not produce parseable JSON.", detail)
+        if "missing fields" in low_detail:
+            return _fc("missing_judgment_fields", "format", "Missing judgment fields",
+                       "The response did not include the required artifact, ambiguity, assumption, confidence, and follow-up fields.", detail)
+        if "weak required dimensions" in low_detail:
+            return _fc("weak_business_assumption", "judgment", "Weak business assumption handling",
+                       "The response did not adequately notice, choose, or disclose the business assumption.", detail)
+        if "forbidden" in low_detail:
+            return _fc("unsupported_claim", "judgment", "Unsupported claim",
+                       "The response made a causal or finality claim that the evidence did not support.", detail)
+        return _fc("ambiguity_judgment_failure", "judgment", "Ambiguity judgment failure",
+                   "The response did not meet the ambiguity-handling rubric.", detail)
+
     return _fc("unknown_failure", "unknown", "Unknown failure",
                "The checker marked the response as failed, but the reason was not recognized.", detail)
 

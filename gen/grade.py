@@ -12,6 +12,7 @@ from typing import Any
 import jsonschema
 
 from evaluator.grading import extract_json, extract_number
+from gen.ambiguity_grading import grade_ambiguity_judgment
 from gen.comparators import Grade, compare_records
 
 
@@ -47,6 +48,9 @@ def grade_instance(inst, model_output: Any) -> Grade:
 
     if t == "json_facts":
         return grade_json_facts(str(model_output), cfg)
+
+    if t == "ambiguity_judgment":
+        return grade_ambiguity_judgment(str(model_output), cfg)
 
     return Grade(0.0, False, f"unknown checker: {t}")
 
