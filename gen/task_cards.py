@@ -25,6 +25,20 @@ class TaskCard:
 
 
 TASK_CARDS: dict[str, TaskCard] = {
+    "golden_bank_erp_recon": TaskCard(
+        family="golden_bank_erp_recon",
+        title="Golden bank-to-ERP cash reconciliation",
+        track="close-and-controls",
+        mode="agentic",
+        checker="records",
+        finance_workflow="Tie a realistic bank statement to an ERP cash ledger and produce an audit-ready break schedule.",
+        what_it_tests=["realistic cash tie-out", "duplicate ERP handling", "bank-only and ERP-only items", "audit-ready CSV artifact"],
+        input_shape="Hand-authored bank statement, ERP cash ledger, and reconciliation policy.",
+        expected_output="A break schedule with exact categories, references, dates, and variance amounts.",
+        why_it_matters="This is closer to month-end finance work than a purely generated ledger puzzle.",
+        verifiable_dimensions=["break categories", "references", "dates", "variance signs", "numeric tolerances", "artifact format"],
+        known_gaps=["Still hand-authored rather than sourced from a real anonymized company file.", "Does not yet grade the reviewer note."],
+    ),
     "reconciliation": TaskCard(
         family="reconciliation",
         title="Ledger reconciliation",
@@ -141,13 +155,14 @@ TASK_CARDS: dict[str, TaskCard] = {
 
 
 CAPABILITIES: dict[str, list[str]] = {
-    "artifact_creation": ["reconciliation", "consolidation", "period_alignment", "variance_waterfall"],
-    "spreadsheet_like_joins": ["reconciliation", "consolidation", "period_alignment"],
+    "artifact_creation": ["golden_bank_erp_recon", "reconciliation", "consolidation", "period_alignment", "variance_waterfall"],
+    "spreadsheet_like_joins": ["golden_bank_erp_recon", "reconciliation", "consolidation", "period_alignment"],
     "finance_arithmetic": ["cash_conversion", "share_rollforward", "rolling_forecast", "variance_waterfall"],
     "period_and_cutoff_reasoning": ["period_alignment", "rolling_forecast"],
     "management_narrative": ["board_variance_pack", "variance_waterfall"],
-    "structured_output_following": ["board_variance_pack", "reconciliation", "consolidation", "period_alignment", "variance_waterfall"],
-    "agentic_file_work": ["reconciliation", "consolidation", "period_alignment", "variance_waterfall"],
+    "structured_output_following": ["board_variance_pack", "golden_bank_erp_recon", "reconciliation", "consolidation", "period_alignment", "variance_waterfall"],
+    "agentic_file_work": ["golden_bank_erp_recon", "reconciliation", "consolidation", "period_alignment", "variance_waterfall"],
+    "golden_case_workflows": ["golden_bank_erp_recon"],
 }
 
 

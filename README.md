@@ -14,10 +14,11 @@ Can this model complete specific finance workflows, produce the expected artifac
 
 ## Current Eval Set
 
-The current generated eval set has eight task families:
+The current eval set has eight generated task families plus one active golden case:
 
 | Family | Workflow | Mode | Checker |
 |---|---|---|---|
+| `golden_bank_erp_recon` | Golden bank-to-ERP cash reconciliation | agentic | records |
 | `reconciliation` | Tie two ledgers and identify breaks | agentic | records |
 | `consolidation` | Consolidate entity-level financials | agentic | records |
 | `period_alignment` | Map activity to the correct fiscal period | agentic | records |
@@ -27,7 +28,7 @@ The current generated eval set has eight task families:
 | `share_rollforward` | Calculate ending share count | single | numeric |
 | `cash_conversion` | Calculate working-capital cash conversion | single | numeric |
 
-Each family can generate easy, medium, and hard cases. The generated answer is known exactly, so the harness can self-check whether its own grader accepts the correct answer.
+Each generated family can create easy, medium, and hard cases. The golden case uses a fixed, hand-authored realistic input package. In both paths, the expected answer is known exactly, so the harness can self-check whether its own grader accepts the correct answer.
 
 ## Eval Operating System
 

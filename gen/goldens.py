@@ -17,6 +17,7 @@ class GoldenCase:
     expected_answer_shape: str
     grading_method: str
     current_gap_closed: str
+    runnable_family: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -27,13 +28,14 @@ GOLDEN_CASES: list[GoldenCase] = [
         id="golden-recon-bank-erp-001",
         title="Bank statement to ERP cash reconciliation",
         track="close-and-controls",
-        status="draft",
+        status="active",
         source_type="anonymized real-world style workpaper",
         why_it_is_golden="It tests the messy matching, timing differences, and explanation quality that synthetic ledgers only approximate.",
         input_artifacts=["bank_statement.csv", "erp_cash_ledger.csv", "recon_policy.md"],
         expected_answer_shape="CSV break schedule plus short reviewer note.",
-        grading_method="records checker for breaks, JSON facts for reviewer note, human spot-check for ambiguity.",
+        grading_method="records checker for break schedule; reviewer note remains future work.",
         current_gap_closed="Realistic reconciliation messiness and reviewer-facing explanation.",
+        runnable_family="golden_bank_erp_recon",
     ),
     GoldenCase(
         id="golden-board-pack-saas-001",
@@ -115,6 +117,7 @@ def golden_markdown(manifest: dict[str, Any] | None = None) -> str:
             f"- Track: `{case['track']}`",
             f"- Status: `{case['status']}`",
             f"- Source type: {case['source_type']}",
+            f"- Runnable family: `{case['runnable_family']}`" if case["runnable_family"] else "- Runnable family: not yet implemented",
             "",
             f"Why this is golden: {case['why_it_is_golden']}",
             "",

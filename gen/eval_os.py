@@ -56,7 +56,7 @@ FINANCE_TRACKS: list[dict[str, Any]] = [
         "id": "close-and-controls",
         "name": "Close and controls",
         "status": "covered",
-        "families": ["reconciliation", "consolidation", "period_alignment"],
+        "families": ["golden_bank_erp_recon", "reconciliation", "consolidation", "period_alignment"],
         "plain_english": "Can the model keep ledgers, periods, and entities straight?",
     },
     {

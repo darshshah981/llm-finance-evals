@@ -85,6 +85,38 @@ Known gaps:
 
 - Does not yet include real consolidation systems or intercompany eliminations at full complexity.
 
+## Golden bank-to-ERP cash reconciliation
+
+- Family: `golden_bank_erp_recon`
+- Track: `close-and-controls`
+- Mode: `agentic`
+- Checker: `records`
+
+Tie a realistic bank statement to an ERP cash ledger and produce an audit-ready break schedule.
+
+Why it matters: This is closer to month-end finance work than a purely generated ledger puzzle.
+
+Tests:
+
+- realistic cash tie-out
+- duplicate ERP handling
+- bank-only and ERP-only items
+- audit-ready CSV artifact
+
+Verifiable dimensions:
+
+- break categories
+- references
+- dates
+- variance signs
+- numeric tolerances
+- artifact format
+
+Known gaps:
+
+- Still hand-authored rather than sourced from a real anonymized company file.
+- Does not yet grade the reviewer note.
+
 ## Period alignment
 
 - Family: `period_alignment`
@@ -229,10 +261,11 @@ Known gaps:
 
 ## Capability Map
 
-- `agentic_file_work`: `reconciliation`, `consolidation`, `period_alignment`, `variance_waterfall`
-- `artifact_creation`: `reconciliation`, `consolidation`, `period_alignment`, `variance_waterfall`
+- `agentic_file_work`: `golden_bank_erp_recon`, `reconciliation`, `consolidation`, `period_alignment`, `variance_waterfall`
+- `artifact_creation`: `golden_bank_erp_recon`, `reconciliation`, `consolidation`, `period_alignment`, `variance_waterfall`
 - `finance_arithmetic`: `cash_conversion`, `share_rollforward`, `rolling_forecast`, `variance_waterfall`
+- `golden_case_workflows`: `golden_bank_erp_recon`
 - `management_narrative`: `board_variance_pack`, `variance_waterfall`
 - `period_and_cutoff_reasoning`: `period_alignment`, `rolling_forecast`
-- `spreadsheet_like_joins`: `reconciliation`, `consolidation`, `period_alignment`
-- `structured_output_following`: `board_variance_pack`, `reconciliation`, `consolidation`, `period_alignment`, `variance_waterfall`
+- `spreadsheet_like_joins`: `golden_bank_erp_recon`, `reconciliation`, `consolidation`, `period_alignment`
+- `structured_output_following`: `board_variance_pack`, `golden_bank_erp_recon`, `reconciliation`, `consolidation`, `period_alignment`, `variance_waterfall`

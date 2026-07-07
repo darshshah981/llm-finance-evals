@@ -3,6 +3,7 @@ import unittest
 from gen.base import TaskInstance, all_families, autoload
 from gen.eval_os import build_manifest
 from gen.failure_taxonomy import classify_failure
+from gen.goldens import golden_manifest
 from gen.statistics import wilson_interval
 from gen.task_cards import all_task_cards, capability_map
 
@@ -26,6 +27,13 @@ class EvalOperatingSystemTests(unittest.TestCase):
         manifest = build_manifest("pilot")
         self.assertEqual([], manifest["missing_task_cards"])
         self.assertIn("finance_tracks", manifest)
+
+    def test_active_golden_cases_are_runnable(self):
+        registered = set(all_families())
+        active = [case for case in golden_manifest()["cases"] if case["status"] == "active"]
+        self.assertGreaterEqual(len(active), 1)
+        for case in active:
+            self.assertIn(case["runnable_family"], registered)
 
     def test_failure_classifier_marks_pass(self):
         inst = _inst("numeric", "single")
