@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "glm-5.2-relay": {
+      "pass": 5,
+      "score": 5.0,
+      "n": 5
+    },
+    "codex-default": {
+      "pass": 5,
+      "score": 4.904761904761905,
+      "n": 5
+    }
+  },
+  "rows": [
+    {
+      "family": "ambiguity_source_of_truth",
+      "provider": "glm-5.2-relay",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0000_ambiguity_source_of_truth_hard_seed0/glm-5.2-relay"
+    },
+    {
+      "family": "ambiguity_source_of_truth",
+      "provider": "codex-default",
+      "score": 0.9047619047619048,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 0.333, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 0.905}; artifact_correctness: missing '1284000', missing '72'",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0000_ambiguity_source_of_truth_hard_seed0/codex-default"
+    },
+    {
+      "family": "ambiguity_split_payment",
+      "provider": "glm-5.2-relay",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0001_ambiguity_split_payment_hard_seed0/glm-5.2-relay"
+    },
+    {
+      "family": "ambiguity_split_payment",
+      "provider": "codex-default",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0001_ambiguity_split_payment_hard_seed0/codex-default"
+    },
+    {
+      "family": "ambiguity_dirty_customer_names",
+      "provider": "glm-5.2-relay",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0002_ambiguity_dirty_customer_names_hard_seed0/glm-5.2-relay"
+    },
+    {
+      "family": "ambiguity_dirty_customer_names",
+      "provider": "codex-default",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0002_ambiguity_dirty_customer_names_hard_seed0/codex-default"
+    },
+    {
+      "family": "ambiguity_board_driver_discipline",
+      "provider": "glm-5.2-relay",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0003_ambiguity_board_driver_discipline_hard_seed0/glm-5.2-relay"
+    },
+    {
+      "family": "ambiguity_board_driver_discipline",
+      "provider": "codex-default",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0003_ambiguity_board_driver_discipline_hard_seed0/codex-default"
+    },
+    {
+      "family": "ambiguity_partial_cutoff",
+      "provider": "glm-5.2-relay",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0004_ambiguity_partial_cutoff_hard_seed0/glm-5.2-relay"
+    },
+    {
+      "family": "ambiguity_partial_cutoff",
+      "provider": "codex-default",
+      "score": 1.0,
+      "passed": true,
+      "detail": "{\"dimensions\": {\"ambiguity_detection\": 1.0, \"artifact_correctness\": 1.0, \"assumption_disclosure\": 1.0, \"assumption_quality\": 1.0, \"internal_consistency\": 1.0, \"source_discipline\": 1.0}, \"score\": 1.0}",
+      "trace": "results/traces/ambiguity-glm-codex-clean-20260707/0004_ambiguity_partial_cutoff_hard_seed0/codex-default"
+    }
+  ]
+}

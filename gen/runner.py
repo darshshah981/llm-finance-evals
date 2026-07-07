@@ -16,7 +16,7 @@ from typing import Optional
 
 from gen.failure_taxonomy import classify_failure
 from gen.grade import grade_instance
-from gen.opencode_backend import OpencodeClient, opencode_agentic, opencode_run
+from gen.opencode_backend import CodexExecClient, OpencodeClient, codex_agentic, opencode_agentic, opencode_run
 from gen.sandbox import solve_agentic
 
 
@@ -45,6 +45,12 @@ def _solve(client, inst, trace_dir: str | Path | None = None):
         # opencode-run providers: let opencode's agent execute agentic tasks itself
         if inst.mode == "agentic" and isinstance(client, OpencodeClient):
             artifact, err = opencode_agentic(client.provider.model, inst, trace_dir=trace_dir)
+            latency = (time.perf_counter() - start) * 1000
+            if err:
+                return "", latency, err
+            return artifact, latency, None
+        if inst.mode == "agentic" and isinstance(client, CodexExecClient):
+            artifact, err = codex_agentic(client.profile, inst, trace_dir=trace_dir)
             latency = (time.perf_counter() - start) * 1000
             if err:
                 return "", latency, err

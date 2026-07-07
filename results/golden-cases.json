@@ -6,7 +6,7 @@
       "id": "golden-recon-bank-erp-001",
       "title": "Bank statement to ERP cash reconciliation",
       "track": "close-and-controls",
-      "status": "draft",
+      "status": "active",
       "source_type": "anonymized real-world style workpaper",
       "why_it_is_golden": "It tests the messy matching, timing differences, and explanation quality that synthetic ledgers only approximate.",
       "input_artifacts": [
@@ -15,8 +15,9 @@
         "recon_policy.md"
       ],
       "expected_answer_shape": "CSV break schedule plus short reviewer note.",
-      "grading_method": "records checker for breaks, JSON facts for reviewer note, human spot-check for ambiguity.",
-      "current_gap_closed": "Realistic reconciliation messiness and reviewer-facing explanation."
+      "grading_method": "records checker for break schedule; reviewer note remains future work.",
+      "current_gap_closed": "Realistic reconciliation messiness and reviewer-facing explanation.",
+      "runnable_family": "golden_bank_erp_recon"
     },
     {
       "id": "golden-board-pack-saas-001",
@@ -33,7 +34,8 @@
       ],
       "expected_answer_shape": "JSON fact object and one-page memo.",
       "grading_method": "json_facts for required facts, pairwise judge for memo usefulness, human calibration set.",
-      "current_gap_closed": "Narrative quality and executive relevance."
+      "current_gap_closed": "Narrative quality and executive relevance.",
+      "runnable_family": null
     },
     {
       "id": "golden-10q-disclosure-tieout-001",
@@ -49,7 +51,8 @@
       ],
       "expected_answer_shape": "JSON list of tied facts, exceptions, and source references.",
       "grading_method": "json schema, numeric tolerance checks, citation presence checks.",
-      "current_gap_closed": "Disclosure extraction, source grounding, and evidence traceability."
+      "current_gap_closed": "Disclosure extraction, source grounding, and evidence traceability.",
+      "runnable_family": null
     },
     {
       "id": "golden-forecast-model-update-001",
@@ -65,7 +68,8 @@
       ],
       "expected_answer_shape": "Updated workbook plus change log.",
       "grading_method": "spreadsheet formula checks, numeric outputs, and change-log fact checks.",
-      "current_gap_closed": "Workbook maintenance instead of prompt-only forecasting."
+      "current_gap_closed": "Workbook maintenance instead of prompt-only forecasting.",
+      "runnable_family": null
     },
     {
       "id": "golden-audit-pbc-tieout-001",
@@ -81,7 +85,8 @@
       ],
       "expected_answer_shape": "Workpaper table with source references and exception flags.",
       "grading_method": "records checker for tie-out, citation checks for evidence, human review for sufficiency.",
-      "current_gap_closed": "Auditability and evidence-backed finance work."
+      "current_gap_closed": "Auditability and evidence-backed finance work.",
+      "runnable_family": null
     }
   ],
   "status_meanings": {

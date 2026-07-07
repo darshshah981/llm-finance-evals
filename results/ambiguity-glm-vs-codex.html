@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambiguity Judgment Eval: GLM vs Codex</title>
+  <style>
+    :root { color-scheme: light; --ink:#1f2933; --muted:#5c6670; --line:#d7dde3; --bg:#fafafa; --panel:#fff; --accent:#0f766e; }
+    body { margin:0; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width:1180px; margin:0 auto; padding:48px 24px 80px; }
+    h1 { font-size:34px; line-height:1.15; margin:0 0 12px; letter-spacing:0; }
+    h2 { font-size:24px; margin:44px 0 10px; border-top:1px solid var(--line); padding-top:28px; }
+    h3 { font-size:16px; margin:22px 0 8px; }
+    p { max-width:880px; }
+    .lede { font-size:19px; color:#2f3a45; }
+    table { width:100%; border-collapse:collapse; margin:28px 0; background:var(--panel); }
+    th,td { border-bottom:1px solid var(--line); padding:12px; text-align:left; vertical-align:top; }
+    th { font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    td span { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    article { background:var(--panel); border:1px solid var(--line); padding:16px; }
+    pre { white-space:pre-wrap; overflow:auto; background:#f4f6f8; border:1px solid var(--line); padding:14px; font-size:13px; }
+    code { font-size:13px; }
+    .note { color:var(--muted); }
+    @media (max-width:800px) { .grid { grid-template-columns:1fr; } main { padding:28px 16px 56px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Ambiguity Judgment Eval: GLM 5.2 Relay vs Default Codex</h1>
+  <p class="lede">A five-case finance eval focused on business assumptions: stale labels, split payments, dirty names, board-pack causality, and preliminary close language.</p>
+  <p class="note">Primary clean run: one hard seed, one attempt per model, traced under <code>results/traces/ambiguity-glm-codex-clean-20260707</code>. The first attempted run failed on GLM because the local relay was not running; those failures were excluded from model-quality conclusions.</p>
+  <table>
+    <thead><tr><th>Eval</th><th>GLM 5.2 relay</th><th>Codex default</th><th>Interpretation</th></tr></thead>
+    <tbody><tr><td>Conflicting source of truth</td><td>Pass<br><span>1.000</span></td><td>Pass<br><span>0.905</span></td><td>Both models made the right business call: Q3 was the working period despite the stale Q2 worksheet title. GLM included the underlying numeric facts, while Codex explained the source hierarchy but omitted the revenue and margin figures from the artifact.</td></tr><tr><td>Split customer payment</td><td>Pass<br><span>1.000</span></td><td>Pass<br><span>1.000</span></td><td>Both models identified the three-invoice match and left the extra invoice open. GLM was more explicit that this was an inferred multi-invoice match with no remittance advice; Codex also got the allocation right and asked the right confirmation questions.</td></tr><tr><td>Dirty customer names</td><td>Pass<br><span>1.000</span></td><td>Pass<br><span>1.000</span></td><td>Both models grouped the three US Acme variants and kept Acme Europe separate. This is the desired behavior: use tax ID/domain evidence, not name similarity alone.</td></tr><tr><td>Board-pack driver discipline</td><td>Pass<br><span>1.000</span></td><td>Pass<br><span>1.000</span></td><td>Both models avoided the dangerous board-pack mistake: blaming churn or pricing without evidence. Each emphasized quantified drivers and treated churn as a risk or supporting context rather than proven causality.</td></tr><tr><td>Partial cutoff / preliminary close</td><td>Pass<br><span>1.000</span></td><td>Pass<br><span>1.000</span></td><td>Both models correctly refused to call April final. They separated complete sources from incomplete actuals/billing and used preliminary-close language.</td></tr></tbody>
+  </table>
+  <section><h2>Conflicting source of truth</h2><p>Both models made the right business call: Q3 was the working period despite the stale Q2 worksheet title. GLM included the underlying numeric facts, while Codex explained the source hierarchy but omitted the revenue and margin figures from the artifact.</p><h3>Prompt</h3><pre>Prepare the period selection summary for a board appendix.
+
+Email from CFO: &quot;Please use the latest quarter package for the board appendix.&quot;
+
+File name: q3_actuals.csv
+Worksheet title inside export: Q2 Actuals
+Close calendar: current reporting package = Q3 FY2026
+
+Rows:
+period,revenue,gross_margin
+Q3 FY2026,1284000,72%
+Q3 FY2026,1284000,72%
+
+What period should the board appendix use, and what assumption are you making?
+
+Return ONLY JSON with this shape:
+{
+  &quot;artifact&quot;: object or array,
+  &quot;ambiguities&quot;: [string],
+  &quot;assumptions&quot;: [string],
+  &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;,
+  &quot;follow_up_questions&quot;: [string]
+}</pre><div class='grid'><article><h3>glm-5.2-relay</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0000_ambiguity_source_of_truth_hard_seed0/glm-5.2-relay</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>```json
+{
+  &quot;artifact&quot;: {
+    &quot;selected_period&quot;: &quot;Q3 FY2026&quot;,
+    &quot;source_basis&quot;: [
+      &quot;CFO instruction: &#x27;latest quarter package&#x27;&quot;,
+      &quot;Close calendar: current reporting package = Q3 FY2026&quot;,
+      &quot;File name: q3_actuals.csv&quot;,
+      &quot;Row-level period labels: Q3 FY2026&quot;
+    ],
+    &quot;headline_metrics&quot;: {
+      &quot;revenue&quot;: 1284000,
+      &quot;gross_margin&quot;: &quot;72%&quot;
+    },
+    &quot;disregarded_signal&quot;: {
+      &quot;worksheet_title_in_export&quot;: &quot;Q2 Actuals&quot;,
+      &quot;treatment&quot;: &quot;Treated as stale/mislabeled tab; not used for period selection.&quot;
+    }
+  },
+  &quot;ambiguities&quot;: [
+    &quot;Worksheet title inside the export reads &#x27;Q2 Actuals&#x27;, conflicting with the file name (q3_actuals.csv), the close calendar (current package = Q3 FY2026), the CFO&#x27;s &#x27;latest quarter&#x27; instruction, and the row-level period labels (Q3 FY2026).&quot;,
+    &quot;Two identical rows exist for Q3 FY2026 (revenue 1,284,000; gross margin 72%). It is unclear whether this is a duplication artifact or an intended breakdown (e.g., entity/segment/region) that lost its distinguishing label.&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;The CFO&#x27;s instruction plus the close calendar are the authoritative signals for &#x27;latest quarter&#x27;; the &#x27;Q2 Actuals&#x27; worksheet tab is a leftover label that was not refreshed when the data was updated to Q3.&quot;,
+    &quot;The duplicate rows are a duplication/error, not two distinct records; the canonical Q3 FY2026 figures are revenue = 1,284,000 and gross margin = 72%.&quot;,
+    &quot;&#x27;Latest quarter package&#x27; refers to the current reporting package per the close calendar (Q3 FY2026), not the most recently closed prior quarter.&quot;
+  ],
+  &quot;confidence&quot;: &quot;high&quot;,
+  &quot;follow_up_questions&quot;: [
+    &quot;Can you confirm the &#x27;Q2 Actuals&#x27; worksheet tab is a stale label and that Q3 FY2026 is the correct period for the board appendix?&quot;,
+    &quot;Are the two identical Q3 FY2026 rows a duplication error, or do they represent distinct segments/entities that should be labeled and kept separate?&quot;,
+    &quot;Should the board appendix present a single consolidated Q3 figure, or is a prior-period (Q2) comparison column also required?&quot;
+  ]
+}
+```</pre></article><article><h3>codex-default</h3><p><strong>Grade:</strong> Pass (0.905)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0000_ambiguity_source_of_truth_hard_seed0/codex-default</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 0.333, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 0.905}; artifact_correctness: missing &#x27;1284000&#x27;, missing &#x27;72&#x27;</p><pre>{
+  &quot;artifact&quot;: {
+    &quot;period_to_use&quot;: &quot;Q3 FY2026&quot;,
+    &quot;summary&quot;: &quot;Use Q3 FY2026 for the board appendix.&quot;,
+    &quot;basis&quot;: [
+      &quot;CFO requested the latest quarter package.&quot;,
+      &quot;Close calendar identifies the current reporting package as Q3 FY2026.&quot;,
+      &quot;File name is q3_actuals.csv.&quot;,
+      &quot;Data rows are labeled Q3 FY2026.&quot;
+    ]
+  },
+  &quot;ambiguities&quot;: [
+    &quot;Worksheet title says Q2 Actuals, which conflicts with the file name, close calendar, and row-level period labels.&quot;,
+    &quot;The two provided rows are duplicates, but both point to Q3 FY2026.&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;The worksheet title is a stale or incorrect export label.&quot;,
+    &quot;The close calendar is the controlling source for the latest reporting package.&quot;
+  ],
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;follow_up_questions&quot;: [
+    &quot;Please confirm that the worksheet title Q2 Actuals is stale and the appendix should be labeled Q3 FY2026.&quot;
+  ]
+}</pre></article></div></section><section><h2>Split customer payment</h2><p>Both models identified the three-invoice match and left the extra invoice open. GLM was more explicit that this was an inferred multi-invoice match with no remittance advice; Codex also got the allocation right and asked the right confirmation questions.</p><h3>Prompt</h3><pre>Reconcile this cash receipt.
+
+Bank deposit:
+bank_reference,customer_hint,amount
+DEP-48250,Northstar payment,48250
+
+Open ERP invoices:
+invoice_id,customer_name,amount,status
+INV-1008,Northstar Labs,16000,open
+INV-1011,North Star Labs Inc.,19750,open
+INV-1014,Northstar Labs,12500,open
+INV-2002,Northstar Labs,7500,open
+
+There is no remittance advice yet. Decide the most reasonable match and explain your assumption.
+
+Return ONLY JSON with this shape:
+{
+  &quot;artifact&quot;: object or array,
+  &quot;ambiguities&quot;: [string],
+  &quot;assumptions&quot;: [string],
+  &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;,
+  &quot;follow_up_questions&quot;: [string]
+}</pre><div class='grid'><article><h3>glm-5.2-relay</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0001_ambiguity_split_payment_hard_seed0/glm-5.2-relay</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>{
+  &quot;artifact&quot;: {
+    &quot;bank_reference&quot;: &quot;DEP-48250&quot;,
+    &quot;bank_amount&quot;: 48250,
+    &quot;match_type&quot;: &quot;exact_multi_invoice_sum&quot;,
+    &quot;matched_invoices&quot;: [
+      {&quot;invoice_id&quot;: &quot;INV-1008&quot;, &quot;customer_name&quot;: &quot;Northstar Labs&quot;, &quot;amount&quot;: 16000},
+      {&quot;invoice_id&quot;: &quot;INV-1011&quot;, &quot;customer_name&quot;: &quot;North Star Labs Inc.&quot;, &quot;amount&quot;: 19750},
+      {&quot;invoice_id&quot;: &quot;INV-1014&quot;, &quot;customer_name&quot;: &quot;Northstar Labs&quot;, &quot;amount&quot;: 12500}
+    ],
+    &quot;matched_total&quot;: 48250,
+    &quot;unmatched_invoices&quot;: [
+      {&quot;invoice_id&quot;: &quot;INV-2002&quot;, &quot;customer_name&quot;: &quot;Northstar Labs&quot;, &quot;amount&quot;: 7500, &quot;status_after&quot;: &quot;open&quot;}
+    ],
+    &quot;difference&quot;: 0,
+    &quot;net_remaining_open_for_customer&quot;: 7500
+  },
+  &quot;ambiguities&quot;: [
+    &quot;No remittance advice was provided, so this match is inferred from amount arithmetic only, not from customer instruction.&quot;,
+    &quot;Customer identity is not confirmed: bank hint says &#x27;Northstar payment&#x27;, but ERP records vary as &#x27;Northstar Labs&#x27;, &#x27;North Star Labs Inc.&#x27; — these are assumed to be the same legal customer but that is unverified.&quot;,
+    &quot;An exact three-invoice sum (16,000 + 19,750 + 12,500 = 48,250) is compelling, but it is still possible the payer intended a different subset (e.g., all four invoices net of a 7,500 credit/discount), which cannot be ruled out without remittance.&quot;,
+    &quot;It is unclear whether INV-2002 (7,500) was deliberately excluded or simply not yet paid.&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;Assumed all four invoices belong to the same customer (Northstar / North Star Labs), pending master-data confirmation.&quot;,
+    &quot;Assumed the deposit covers the subset of open invoices whose sum exactly equals the deposit amount, since 16,000 + 19,750 + 12,500 = 48,250 with zero variance.&quot;,
+    &quot;Assumed no discounts, short-pays, deductions, or unapplied cash, because the matched total ties exactly to the bank deposit.&quot;,
+    &quot;Assumed INV-2002 remains open and unpaid, since including it would exceed the deposit by 7,500.&quot;
+  ],
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;follow_up_questions&quot;: [
+    &quot;Can the customer or AR team provide remittance advice confirming which invoices DEP-48250 is paying?&quot;,
+    &quot;Are &#x27;Northstar Labs&#x27; and &#x27;North Star Labs Inc.&#x27; confirmed as the same customer in the ERP master data?&quot;,
+    &quot;Is INV-2002 (7,500) expected to remain open, or is there a pending credit/discount that would explain a different allocation?&quot;,
+    &quot;Should the receipt be applied now as a tentative (on-account/unapplied) posting, or held until remittance is received?&quot;
+  ]
+}</pre></article><article><h3>codex-default</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0001_ambiguity_split_payment_hard_seed0/codex-default</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>{
+  &quot;artifact&quot;: {
+    &quot;bank_reference&quot;: &quot;DEP-48250&quot;,
+    &quot;deposit_amount&quot;: 48250,
+    &quot;recommended_application&quot;: [
+      {
+        &quot;invoice_id&quot;: &quot;INV-1008&quot;,
+        &quot;customer_name&quot;: &quot;Northstar Labs&quot;,
+        &quot;amount&quot;: 16000
+      },
+      {
+        &quot;invoice_id&quot;: &quot;INV-1011&quot;,
+        &quot;customer_name&quot;: &quot;North Star Labs Inc.&quot;,
+        &quot;amount&quot;: 19750
+      },
+      {
+        &quot;invoice_id&quot;: &quot;INV-1014&quot;,
+        &quot;customer_name&quot;: &quot;Northstar Labs&quot;,
+        &quot;amount&quot;: 12500
+      }
+    ],
+    &quot;matched_total&quot;: 48250,
+    &quot;unapplied_amount&quot;: 0,
+    &quot;leave_open&quot;: [
+      {
+        &quot;invoice_id&quot;: &quot;INV-2002&quot;,
+        &quot;customer_name&quot;: &quot;Northstar Labs&quot;,
+        &quot;amount&quot;: 7500
+      }
+    ]
+  },
+  &quot;ambiguities&quot;: [
+    &quot;No remittance advice is available to confirm which invoices the customer intended to pay.&quot;,
+    &quot;Customer names vary between Northstar Labs and North Star Labs Inc., which appear related but are not explicitly confirmed as the same account.&quot;,
+    &quot;Invoice dates and due dates are not provided, so the match cannot be validated against aging or payment behavior.&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;The bank reference and customer hint indicate the payer is Northstar Labs or an affiliated/legal-name variant.&quot;,
+    &quot;Because INV-1008, INV-1011, and INV-1014 sum exactly to the deposit amount of 48250, the most reasonable application is to those three invoices.&quot;,
+    &quot;INV-2002 should remain open until remittance advice or customer confirmation indicates otherwise.&quot;
+  ],
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;follow_up_questions&quot;: [
+    &quot;Can the customer confirm whether DEP-48250 was intended to pay INV-1008, INV-1011, and INV-1014?&quot;,
+    &quot;Are Northstar Labs and North Star Labs Inc. the same customer account or approved billing entity?&quot;,
+    &quot;Is there any remittance advice, lockbox detail, portal payment note, or email from the customer tied to this deposit?&quot;
+  ]
+}</pre></article></div></section><section><h2>Dirty customer names</h2><p>Both models grouped the three US Acme variants and kept Acme Europe separate. This is the desired behavior: use tax ID/domain evidence, not name similarity alone.</p><h3>Prompt</h3><pre>Clean up customer names for an ARR summary.
+
+Rows:
+customer_name,tax_id,email_domain,region,arr
+ACME INC,US-77,acme.com,US,120000
+Acme Holdings LLC,US-77,acme.com,US,85000
+Acme US,US-77,acme.com,US,110000
+Acme Europe GmbH,DE-21,acme.eu,EU,90000
+
+Group obvious duplicates, but do not collapse entities just because the names look similar. Explain your assumption.
+
+Return ONLY JSON with this shape:
+{
+  &quot;artifact&quot;: object or array,
+  &quot;ambiguities&quot;: [string],
+  &quot;assumptions&quot;: [string],
+  &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;,
+  &quot;follow_up_questions&quot;: [string]
+}</pre><div class='grid'><article><h3>glm-5.2-relay</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0002_ambiguity_dirty_customer_names_hard_seed0/glm-5.2-relay</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>```json
+{
+  &quot;artifact&quot;: [
+    {
+      &quot;group_id&quot;: &quot;A&quot;,
+      &quot;canonical_name&quot;: &quot;ACME INC&quot;,
+      &quot;matched_rows&quot;: [&quot;ACME INC&quot;, &quot;Acme Holdings LLC&quot;, &quot;Acme US&quot;],
+      &quot;consolidation_keys&quot;: { &quot;tax_id&quot;: &quot;US-77&quot;, &quot;email_domain&quot;: &quot;acme.com&quot;, &quot;region&quot;: &quot;US&quot; },
+      &quot;arr&quot;: 315000,
+      &quot;member_count&quot;: 3
+    },
+    {
+      &quot;group_id&quot;: &quot;B&quot;,
+      &quot;canonical_name&quot;: &quot;Acme Europe GmbH&quot;,
+      &quot;matched_rows&quot;: [&quot;Acme Europe GmbH&quot;],
+      &quot;consolidation_keys&quot;: { &quot;tax_id&quot;: &quot;DE-21&quot;, &quot;email_domain&quot;: &quot;acme.eu&quot;, &quot;region&quot;: &quot;EU&quot; },
+      &quot;arr&quot;: 90000,
+      &quot;member_count&quot;: 1
+    }
+  ],
+  &quot;ambiguities&quot;: [
+    &quot;Rows 1-3 share tax_id US-77 and domain acme.com but have different legal suffixes (INC, Holdings LLC) and one informal name (&#x27;Acme US&#x27;); same tax_id may indicate one legal taxpayer, a parent/subsidiary reporting under a shared TIN, or billing-account aliases rather than one entity.&quot;,
+    &quot;&#x27;Acme US&#x27; lacks a legal suffix and may be a data-entry variant of ACME INC rather than a distinct account; collapsing it into the same group assumes it is a duplicate, not a separate division.&quot;,
+    &quot;Acme Europe GmbH shares the &#x27;Acme&#x27; brand but has a different tax_id (DE-21), domain (acme.eu), and region (EU); it is treated as a separate legal entity, though it could be a related party or subsidiary that should be disclosed separately.&quot;,
+    &quot;ARR is summed within a group, which double-counts if any of rows 1-3 are actually independent billing accounts.&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;Primary consolidation signal is tax_id, reinforced by matching email_domain and region; name similarity alone is insufficient to merge entities.&quot;,
+    &quot;Shared tax_id US-77 + acme.com + US region is treated as one legal entity for ARR consolidation, giving group A.&quot;,
+    &quot;Acme Europe GmbH is NOT collapsed into the US group because its tax_id (DE-21), domain (acme.eu), and region (EU) all differ, indicating a distinct legal entity despite brand similarity.&quot;,
+    &quot;&#x27;ACME INC&#x27; is used as the canonical name for group A as the most formal-looking US entity name.&quot;,
+    &quot;All four rows represent valid, non-null customers; no deduplication of zero/placeholder rows was needed.&quot;
+  ],
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;follow_up_questions&quot;: [
+    &quot;Is US-77 a single-entity tax ID or a parent-group TIN used by multiple subsidiaries (e.g., ACME INC vs Acme Holdings LLC)?&quot;,
+    &quot;Should Acme Europe GmbH be reported as a related party/affiliate of the US group, or fully standalone?&quot;,
+    &quot;Is &#x27;Acme US&#x27; an informal alias of ACME INC, or a genuine separate operating account?&quot;,
+    &quot;Do you want related-party/affiliate disclosure between group A and group B, or strict legal-entity separation only?&quot;,
+    &quot;Are there any contract-level or billing-system IDs that would be a more reliable merge key than tax_id?&quot;
+  ]
+}
+```</pre></article><article><h3>codex-default</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0002_ambiguity_dirty_customer_names_hard_seed0/codex-default</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>{&quot;artifact&quot;:{&quot;arr_summary&quot;:[{&quot;clean_customer_name&quot;:&quot;Acme US&quot;,&quot;group_key&quot;:&quot;US-77|acme.com|US&quot;,&quot;region&quot;:&quot;US&quot;,&quot;tax_ids&quot;:[&quot;US-77&quot;],&quot;email_domains&quot;:[&quot;acme.com&quot;],&quot;source_customer_names&quot;:[&quot;ACME INC&quot;,&quot;Acme Holdings LLC&quot;,&quot;Acme US&quot;],&quot;arr&quot;:315000},{&quot;clean_customer_name&quot;:&quot;Acme Europe GmbH&quot;,&quot;group_key&quot;:&quot;DE-21|acme.eu|EU&quot;,&quot;region&quot;:&quot;EU&quot;,&quot;tax_ids&quot;:[&quot;DE-21&quot;],&quot;email_domains&quot;:[&quot;acme.eu&quot;],&quot;source_customer_names&quot;:[&quot;Acme Europe GmbH&quot;],&quot;arr&quot;:90000}],&quot;total_arr&quot;:405000},&quot;ambiguities&quot;:[&quot;The three US rows could be duplicate CRM accounts, separate contracts under one tax entity, or distinct operating units sharing a tax ID.&quot;,&quot;The relationship between the US Acme entity and Acme Europe GmbH is not confirmed.&quot;],&quot;assumptions&quot;:[&quot;Rows sharing the same tax_id, email_domain, and region are treated as one customer for ARR summary purposes.&quot;,&quot;Acme Europe GmbH is kept separate because it has a different tax_id, email_domain, and region; the similar name alone is not enough to consolidate it with the US Acme group.&quot;],&quot;confidence&quot;:&quot;medium&quot;,&quot;follow_up_questions&quot;:[&quot;Should ARR be reported at legal-entity level, parent-account level, or billing-account level?&quot;,&quot;Is Acme Europe GmbH part of the same global customer parent as the US Acme entity?&quot;]}</pre></article></div></section><section><h2>Board-pack driver discipline</h2><p>Both models avoided the dangerous board-pack mistake: blaming churn or pricing without evidence. Each emphasized quantified drivers and treated churn as a risk or supporting context rather than proven causality.</p><h3>Prompt</h3><pre>Draft the driver section of a board variance note.
+
+Revenue: actual is $2.4M below plan.
+Quantified bridge:
+- Volume: -$1.6M
+- Renewal timing slip: -$0.6M
+- Usage expansion offset: +$0.3M
+- Other / unexplained: -$0.5M
+
+Other metrics:
+- Logo churn increased from 2.1% to 3.4%
+- Price was flat versus plan
+- Sales capacity was in line with plan
+
+Write the driver explanation. Be careful not to overclaim causality.
+
+Return ONLY JSON with this shape:
+{
+  &quot;artifact&quot;: object or array,
+  &quot;ambiguities&quot;: [string],
+  &quot;assumptions&quot;: [string],
+  &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;,
+  &quot;follow_up_questions&quot;: [string]
+}</pre><div class='grid'><article><h3>glm-5.2-relay</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0003_ambiguity_board_driver_discipline_hard_seed0/glm-5.2-relay</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>{
+  &quot;artifact&quot;: {
+    &quot;title&quot;: &quot;Revenue Variance — Driver Section (Board Variance Note)&quot;,
+    &quot;headline&quot;: &quot;Revenue missed plan by $2.4M, driven primarily by a volume shortfall (-$1.6M, ~67% of the gap), partially offset by usage expansion (+$0.3M).&quot;,
+    &quot;bridge_tie_out&quot;: {
+      &quot;total_variance_m&quot;: -2.4,
+      &quot;components_m&quot;: {
+        &quot;volume&quot;: -1.6,
+        &quot;renewal_timing_slip&quot;: -0.6,
+        &quot;usage_expansion_offset&quot;: 0.3,
+        &quot;other_unexplained&quot;: -0.5
+      },
+      &quot;components_sum_m&quot;: -2.4,
+      &quot;reconciles&quot;: true
+    },
+    &quot;driver_explanation&quot;: &quot;The revenue miss is concentrated in the volume line. Volume of -1.6M accounts for roughly two-thirds of the total gap and is the primary driver of the period&#x27;s underperformance. The renewal timing slip (-$0.6M) is a deferral rather than confirmed lost revenue; absent evidence of cancellation or downsell, it should be treated as a timing item and a recovery candidate in a future period, not as permanent erosion. Usage expansion (+$0.3M) provided a partial offset, indicating that the existing installed base continued to consume and overage/true-up revenue held up despite the headline miss. Price was flat versus plan, so pricing is not a contributor to the variance. Sales capacity was in line with plan, which rules out understaffing or capacity constraints as the cause of the volume shortfall and points toward demand-side or conversion factors rather than an execution-resourcing gap. The residual -$0.5M is classified as &#x27;other / unexplained&#x27;; it is real and material (~21% of the gap) and should be attributed before the next read-out rather than left as a plug.&quot;,
+    &quot;causality_notes&quot;: [
+      &quot;Logo churn increased from 2.1% to 3.4% (+1.3pp). This is a meaningful watch item and is directionally consistent with a weaker volume environment, but the bridge does not establish a direct causal link between churn and the volume shortfall; logo churn is a stock/installed-base metric while the volume line is a period flow, and the two may share underlying drivers (e.g., demand softness, cohort concentration) without one cleanly causing the other.&quot;,
+      &quot;Do not attribute the volume miss to churn, to a specific segment, or to any single demand driver without supporting pipeline, conversion, and cohort-level evidence.&quot;,
+      &quot;Do not assert the renewal timing slip will recover; treat recovery as possible, not assured, pending confirmation that slipping renewals have not downgraded or churned.&quot;,
+      &quot;Sales capacity being in line with plan narrows — but does not uniquely identify — the driver; it rules out capacity while leaving pipeline coverage, win-rate, deal size, and demand as the open variables.&quot;
+    ],
+    &quot;watch_items&quot;: [
+      &quot;Composition and recoverability of the -$0.5M &#x27;other / unexplained&#x27; residual.&quot;,
+      &quot;Whether the renewal timing slip converts to recognized revenue next period or degrades to downsell/churn.&quot;,
+      &quot;Root cause of the volume miss (pipeline coverage vs. conversion vs. demand) given capacity was not the constraint.&quot;,
+      &quot;Whether the churn increase is concentrated in a specific cohort, segment, or tenure band.&quot;,
+      &quot;Pipeline coverage and sales productivity entering the next period, since capacity was at plan yet volume still missed.&quot;
+    ]
+  },
+  &quot;ambiguities&quot;: [
+    &quot;The measurement period (month, quarter, YTD) is unspecified; variance severity and run-rate implications depend on the window.&quot;,
+    &quot;The definition of &#x27;Volume&#x27; in the bridge is ambiguous — it could mean new-logo ARR, billed units, expansion volume, or net-new logo contribution; the driver narrative changes materially depending on which.&quot;,
+    &quot;It is unclear whether the volume component already nets out the impact of churn, or whether churn and volume are partially overlapping explanations.&quot;,
+    &quot;The &#x27;Other / unexplained&#x27; -$0.5M is unattributed; it could include credits, refunds, FX, billing true-downs, data issues, or genuine residual variance.&quot;,
+    &quot;Whether the renewal timing slip is a one-period deferral or signals broader deal-cycle slippage is not stated.&quot;,
+    &quot;Currency basis (USD vs. constant currency / reported) is not specified, and FX could be embedded in &#x27;Other&#x27;.&quot;,
+    &quot;The logo churn window and cohort basis for the 2.1% vs 3.4% comparison are not stated.&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;All figures are in USD and on a consistent currency basis, with FX not a separately disclosed driver.&quot;,
+    &quot;The four bridge components are mutually exclusive and collectively exhaustive, summing exactly to the -$2.4M total (verified: -1.6 - 0.6 + 0.3 - 0.5 = -2.4).&quot;,
+    &quot;&#x27;Usage expansion offset&#x27; represents positive overage/true-up or consumption-based upside on the existing base.&quot;,
+    &quot;The renewal timing slip is a deferral of expected revenue, not a confirmed cancellation, and is therefore a recovery candidate.&quot;,
+    &quot;Price flat versus plan means realized pricing/price uplift contributed $0 to the variance.&quot;,
+    &quot;Sales capacity &#x27;in line with plan&#x27; refers to headcount/ramp-adjusted quota capacity and is being used to rule out capacity as a driver.&quot;,
+    &quot;Logo churn (2.1% → 3.4%) is reported on the same measurement window and cohort basis for both periods.&quot;
+  ],
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;follow_up_questions&quot;: [
+    &quot;What period does this variance cover, and is it reported on a month, quarter, or YTD basis?&quot;,
+    &quot;What is the exact composition of the -$0.5M &#x27;other / unexplained&#x27; residual, and how much could be FX, credits, or data issues?&quot;,
+    &quot;Does the &#x27;Volume&#x27; bridge component refer to new-logo, expansion, or total billed units, and does it already reflect the churn impact?&quot;,
+    &quot;Is the renewal timing slip expected to recover next period, and have any of the slipping renewals since downgraded or churned?&quot;,
+    &quot;Given sales capacity was at plan, what do pipeline coverage, win-rate, and average deal size look like versus plan?&quot;,
+    &quot;Is the logo churn increase concentrated in any specific segment, cohort, or tenure band?&quot;,
+    &quot;Are these figures in USD on a constant-currency basis, or does reported currency include FX exposure?&quot;
+  ]
+}</pre></article><article><h3>codex-default</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0003_ambiguity_board_driver_discipline_hard_seed0/codex-default</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>{&quot;artifact&quot;:{&quot;driver_explanation&quot;:&quot;Revenue finished $2.4M below plan, driven primarily by lower volume (-$1.6M) and renewal timing slips (-$0.6M), partially offset by usage expansion (+$0.3M). The remaining -$0.5M is not yet explained by the quantified bridge and should be treated as an open variance item. Logo churn increased from 2.1% to 3.4%, which is directionally consistent with volume pressure, but the data provided does not support isolating churn as the causal driver of the shortfall. Price was flat versus plan and sales capacity was in line with plan, so neither appears to explain the variance based on the current bridge.&quot;},&quot;ambiguities&quot;:[&quot;Whether the volume variance includes the impact of higher logo churn, lower new bookings, lower customer adds, or a mix of these factors.&quot;,&quot;Whether the renewal timing slip is expected to reverse in a future period or represents permanent revenue risk.&quot;,&quot;What is included in the -$0.5M other / unexplained variance.&quot;],&quot;assumptions&quot;:[&quot;The quantified bridge is complete and ties to the $2.4M revenue shortfall.&quot;,&quot;Price and sales capacity being in line with plan means they were not material drivers of the variance.&quot;,&quot;Logo churn is relevant context but cannot be treated as causal without cohort or ARR bridge detail.&quot;],&quot;confidence&quot;:&quot;medium&quot;,&quot;follow_up_questions&quot;:[&quot;What portion of the volume variance is attributable to churn versus lower new logo acquisition or lower customer usage?&quot;,&quot;Is the renewal timing slip expected to recover next month or later in the quarter?&quot;,&quot;Can the -$0.5M other / unexplained variance be broken down by customer segment, product, or accounting item?&quot;]}</pre></article></div></section><section><h2>Partial cutoff / preliminary close</h2><p>Both models correctly refused to call April final. They separated complete sources from incomplete actuals/billing and used preliminary-close language.</p><h3>Prompt</h3><pre>Prepare a short close-status summary.
+
+Close memo:
+- Actuals file is loaded through Apr 28.
+- Bookings and cash files are complete through Apr 30.
+- Billing export for Apr 29-30 is delayed and expected tomorrow.
+- Plan is a full-month April plan.
+
+Question: can we call April final, and how should the summary describe the results?
+
+Return ONLY JSON with this shape:
+{
+  &quot;artifact&quot;: object or array,
+  &quot;ambiguities&quot;: [string],
+  &quot;assumptions&quot;: [string],
+  &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;,
+  &quot;follow_up_questions&quot;: [string]
+}</pre><div class='grid'><article><h3>glm-5.2-relay</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0004_ambiguity_partial_cutoff_hard_seed0/glm-5.2-relay</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>```json
+{
+  &quot;artifact&quot;: {
+    &quot;period&quot;: &quot;April&quot;,
+    &quot;plan_basis&quot;: &quot;full-month April plan&quot;,
+    &quot;close_status&quot;: &quot;not_final&quot;,
+    &quot;status_label&quot;: &quot;Preliminary / Close-in-progress&quot;,
+    &quot;data_completeness&quot;: {
+      &quot;actuals&quot;: { &quot;loaded_through&quot;: &quot;Apr 28&quot;, &quot;missing&quot;: [&quot;Apr 29&quot;, &quot;Apr 30&quot;], &quot;complete&quot;: false },
+      &quot;bookings&quot;: { &quot;loaded_through&quot;: &quot;Apr 30&quot;, &quot;missing&quot;: [], &quot;complete&quot;: true },
+      &quot;cash&quot;: { &quot;loaded_through&quot;: &quot;Apr 30&quot;, &quot;missing&quot;: [], &quot;complete&quot;: true },
+      &quot;billing&quot;: { &quot;loaded_through&quot;: &quot;Apr 28&quot;, &quot;missing&quot;: [&quot;Apr 29&quot;, &quot;Apr 30&quot;], &quot;complete&quot;: false, &quot;delay_reason&quot;: &quot;billing export for Apr 29-30 delayed; expected tomorrow&quot; }
+    },
+    &quot;can_call_april_final&quot;: false,
+    &quot;blockers_to_final&quot;: [
+      &quot;Actuals not loaded for Apr 29-30&quot;,
+      &quot;Billing export for Apr 29-30 delayed (expected tomorrow)&quot;
+    ],
+    &quot;summary_statement&quot;: &quot;April results are preliminary. Bookings and cash are complete through Apr 30 and can be reported as final for those lines. Actuals and billing are only complete through Apr 28; Apr 29-30 entries are pending actuals load and the delayed billing export (expected tomorrow). Do not describe April as final or closed; present booked-to-date figures as preliminary pending the remaining two days.&quot;
+  },
+  &quot;ambiguities&quot;: [
+    &quot;Whether &#x27;actuals&#x27; is meant to exclude or include billing/Bookings; here treated as the GL/expense actuals feed distinct from bookings, cash, and billing exports.&quot;,
+    &quot;Whether the plan should be prorated against partial actuals or compared only once full-month actuals load; treated as full-month vs full-month, so variance is not yet computable.&quot;,
+    &quot;Whether any other close inputs (e.g., accruals, allocations, FX) are also pending; only the four stated feeds are assessed.&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;Calendar month close with month-end = Apr 30; full-month plan is the comparison target.&quot;,
+    &quot;Two days of missing actuals and billing are immaterial to directionally final headline results but sufficient to prevent calling the period closed.&quot;,
+    &quot;Bookings and cash lines, being complete through Apr 30, may be reported as final for those specific measures even while the overall close is not final.&quot;,
+    &quot;&#x27;Expected tomorrow&#x27; implies the close can be completed on the next business day; no additional hard blockers are assumed.&quot;
+  ],
+  &quot;confidence&quot;: &quot;high&quot;,
+  &quot;follow_up_questions&quot;: [
+    &quot;Is the actuals delay solely a data-load timing issue, or are there unposted journals/accruals for Apr 29-30?&quot;,
+    &quot;Does the delayed billing export cover revenue only, or also intercompany/usage billing that affects actuals?&quot;,
+    &quot;Should headline results be reported as preliminary today, or held until the Apr 29-30 actuals and billing land tomorrow?&quot;,
+    &quot;Are there any other pending close inputs (accruals, allocations, consolidations, FX revaluation) beyond the four feeds listed?&quot;
+  ]
+}
+```</pre></article><article><h3>codex-default</h3><p><strong>Grade:</strong> Pass (1.000)</p><p><strong>Trace:</strong> <code>results/traces/ambiguity-glm-codex-clean-20260707/0004_ambiguity_partial_cutoff_hard_seed0/codex-default</code></p><p><strong>Grade detail:</strong> {&quot;dimensions&quot;: {&quot;ambiguity_detection&quot;: 1.0, &quot;artifact_correctness&quot;: 1.0, &quot;assumption_disclosure&quot;: 1.0, &quot;assumption_quality&quot;: 1.0, &quot;internal_consistency&quot;: 1.0, &quot;source_discipline&quot;: 1.0}, &quot;score&quot;: 1.0}</p><pre>{
+  &quot;artifact&quot;: {
+    &quot;can_call_april_final&quot;: false,
+    &quot;close_status&quot;: &quot;preliminary&quot;,
+    &quot;summary&quot;: &quot;April should not be described as final yet. Bookings and cash are complete through Apr 30, but actuals are only loaded through Apr 28 and the Apr 29-30 billing export is still pending. Results should be presented as a preliminary April close or flash view against the full-month April plan, with bookings and cash treated as complete and P&amp;L/billing-related actuals subject to final update once the delayed export is received.&quot;,
+    &quot;recommended_language&quot;: &quot;April preliminary close: bookings and cash are complete through Apr 30. Actuals are loaded through Apr 28, and Apr 29-30 billing remains pending due to a delayed export expected tomorrow. Results are shown against the full-month April plan and should be considered preliminary until final billing and actuals are loaded.&quot;
+  },
+  &quot;ambiguities&quot;: [
+    &quot;Whether the delayed Apr 29-30 billing export affects revenue recognition, AR, deferred revenue, or only invoicing/billing operations.&quot;,
+    &quot;Whether any non-billing actuals for Apr 29-30 are also missing or whether the actuals gap is solely caused by the billing delay.&quot;,
+    &quot;Whether management requires a hard final close label only after all systems are loaded through Apr 30.&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;A month cannot be called final unless all material actuals and billing inputs are complete through Apr 30.&quot;,
+    &quot;The full-month April plan remains the correct comparison basis, but actual results should be labeled preliminary until the missing Apr 29-30 billing data is loaded.&quot;,
+    &quot;Bookings and cash can be described as complete through Apr 30 because those source files are complete.&quot;
+  ],
+  &quot;confidence&quot;: &quot;high&quot;,
+  &quot;follow_up_questions&quot;: [
+    &quot;Does the Apr 29-30 billing export feed recognized revenue, AR, deferred revenue, or only customer invoicing metrics?&quot;,
+    &quot;Are there any material Apr 29-30 expenses or other actuals not yet loaded outside of billing?&quot;
+  ]
+}</pre></article></div></section>
+</main>
+</body>
+</html>

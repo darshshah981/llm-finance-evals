@@ -1,6 +1,6 @@
 # Eval Operating System
 
-Generated: 2026-07-07T12:30:28
+Generated: 2026-07-07T12:35:19
 
 ## Run Profile
 
@@ -18,7 +18,7 @@ Status: covered
 
 Can the model keep ledgers, periods, and entities straight?
 
-Families: `reconciliation`, `consolidation`, `period_alignment`
+Families: `golden_bank_erp_recon`, `reconciliation`, `consolidation`, `period_alignment`
 
 ### Management reporting
 

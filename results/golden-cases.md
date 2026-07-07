@@ -6,14 +6,15 @@ Track realistic finance cases that supplement generated synthetic tasks.
 
 - ID: `golden-recon-bank-erp-001`
 - Track: `close-and-controls`
-- Status: `draft`
+- Status: `active`
 - Source type: anonymized real-world style workpaper
+- Runnable family: `golden_bank_erp_recon`
 
 Why this is golden: It tests the messy matching, timing differences, and explanation quality that synthetic ledgers only approximate.
 
 Expected answer shape: CSV break schedule plus short reviewer note.
 
-Grading method: records checker for breaks, JSON facts for reviewer note, human spot-check for ambiguity.
+Grading method: records checker for break schedule; reviewer note remains future work.
 
 Gap closed: Realistic reconciliation messiness and reviewer-facing explanation.
 
@@ -23,6 +24,7 @@ Gap closed: Realistic reconciliation messiness and reviewer-facing explanation.
 - Track: `management-reporting`
 - Status: `planned`
 - Source type: hand-authored realistic board pack
+- Runnable family: not yet implemented
 
 Why this is golden: It tests whether the model can choose the few facts that matter rather than reciting every number.
 
@@ -38,6 +40,7 @@ Gap closed: Narrative quality and executive relevance.
 - Track: `filings-and-disclosures`
 - Status: `planned`
 - Source type: public filing excerpt plus synthetic support schedule
+- Runnable family: not yet implemented
 
 Why this is golden: It connects filing language, numbers, and support schedules instead of testing arithmetic in isolation.
 
@@ -53,6 +56,7 @@ Gap closed: Disclosure extraction, source grounding, and evidence traceability.
 - Track: `forecast-model-maintenance`
 - Status: `planned`
 - Source type: synthetic spreadsheet modeled after real FP&A workflow
+- Runnable family: not yet implemented
 
 Why this is golden: It tests whether the model can update an artifact without breaking formulas or assumptions.
 
@@ -68,6 +72,7 @@ Gap closed: Workbook maintenance instead of prompt-only forecasting.
 - Track: `audit-and-evidence`
 - Status: `planned`
 - Source type: hand-authored audit support package
+- Runnable family: not yet implemented
 
 Why this is golden: It tests whether the model can create a traceable evidence trail, not just the final number.
 

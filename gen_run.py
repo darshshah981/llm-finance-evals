@@ -45,7 +45,7 @@ from gen.comparators import compare_records
 from gen.eval_os import RUN_PROFILES, build_manifest, manifest_markdown
 from gen.grade import grade_instance
 from gen.goldens import golden_manifest, golden_markdown
-from gen.opencode_backend import OpencodeClient
+from gen.opencode_backend import CodexExecClient, OpencodeClient
 from gen.runner import run_instances
 from gen.statistics import reliability_markdown, summarize_reliability
 from gen.task_cards import all_task_cards, cards_markdown, capability_map
@@ -63,6 +63,8 @@ def generic_bad(inst):
     if inst.checker == "numeric":
         return "ANSWER: 0"
     if inst.checker == "json_facts":
+        return "{}"
+    if inst.checker == "ambiguity_judgment":
         return "{}"
     return ""
 
@@ -136,6 +138,8 @@ def build_client(provider):
     is the opencode sentinel."""
     if (provider.base_url or "").startswith("opencode"):
         return OpencodeClient(provider)
+    if (provider.base_url or "").startswith("codex://"):
+        return CodexExecClient(provider)
     return Client(provider)
 
 
@@ -154,7 +158,8 @@ def run_cmd(args):
 
     # opencode-routed providers need no API key (auth handled by opencode itself)
     missing = [n for n, p in providers.items()
-               if not (p.base_url or "").startswith("opencode") and not p.api_key]
+               if not ((p.base_url or "").startswith("opencode") or (p.base_url or "").startswith("codex://"))
+               and not p.api_key]
     if missing:
         console.print(f"[red]Missing API keys for: {', '.join(missing)}. "
                       "Set the env vars in config/providers.yaml.[/red]")
