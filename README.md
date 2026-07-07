@@ -1,112 +1,125 @@
-# LLM Finance Eval — GLM-5.2 vs MiniMax-M3
+# LLM Finance Evals
 
-A small, dependency-light framework for benchmarking LLMs on **finance / data-pipeline
-work**: coding, pandas/SQL transforms, finance knowledge, presentation deliverables,
-and quantitative reasoning. Built to compare **GLM-5.2** against **MiniMax-M3**, but
-configurable to any OpenAI-compatible model.
+This repo is a finance-focused eval harness for comparing language models on work that resembles real FP&A, accounting, reconciliation, and reporting workflows.
 
-## Why a custom harness?
+The main path is the generator-based harness in `gen_run.py`. It creates deterministic task instances, grades them against exact answers, and can capture traces so failures can be inspected instead of guessed at.
 
-Both Zhipu (GLM) and MiniMax expose **OpenAI-compatible** chat APIs, so one client
-talks to everything. The grader is the interesting part:
+## Why This Exists
 
-| Grader        | Used for                         | How it scores                                   |
-|---------------|----------------------------------|-------------------------------------------------|
-| `unit_test`   | coding / pandas tasks            | extracts the model's code, appends hidden tests, runs it in a sandboxed subprocess |
-| `numeric`     | reasoning / valuation math       | parses `ANSWER: <n>` and compares within tolerance |
-| `json_schema` | pitch outlines, tear sheets      | validates the response against a JSON schema    |
-| `contains`    | SQL                              | checks required clauses are present             |
-| `exact`/`regex` | simple output-format checks    | normalized equality / regex match               |
-| `rubric`      | explanations, memos              | **LLM-as-judge** scores against written criteria (neutral judge, see below) |
+Frontier models are broadly capable, but finance work is full of edge cases: joins, cutoff dates, rollforwards, reconciliations, CSV artifacts, and management narratives. A general benchmark score does not tell you whether a model can do those jobs reliably inside an agent scaffold.
+
+This harness asks a narrower question:
+
+Can this model complete specific finance workflows, produce the expected artifact, and do it repeatedly enough that we trust the result?
+
+## Current Eval Set
+
+The current generated eval set has eight task families:
+
+| Family | Workflow | Mode | Checker |
+|---|---|---|---|
+| `reconciliation` | Tie two ledgers and identify breaks | agentic | records |
+| `consolidation` | Consolidate entity-level financials | agentic | records |
+| `period_alignment` | Map activity to the correct fiscal period | agentic | records |
+| `variance_waterfall` | Build a variance bridge from drivers | agentic | records |
+| `board_variance_pack` | Produce an executive variance summary | single | JSON facts |
+| `rolling_forecast` | Update a forecast from assumptions | single | numeric |
+| `share_rollforward` | Calculate ending share count | single | numeric |
+| `cash_conversion` | Calculate working-capital cash conversion | single | numeric |
+
+Each family can generate easy, medium, and hard cases. The generated answer is known exactly, so the harness can self-check whether its own grader accepts the correct answer.
+
+## Eval Operating System
+
+The repo now includes an operating-system layer around the raw evals:
+
+- Task cards explain what each task family is testing, why it matters, what inputs it uses, and where the gaps are.
+- A capability map links task families to broader skills like joins, artifact creation, period reasoning, finance arithmetic, and management narrative.
+- A failure classifier labels failed runs as runtime, scaffold, format, artifact, content, or reasoning failures.
+- A reliability protocol reports pass-rate confidence intervals, repeated-attempt behavior, latency, and failure mix.
+- A golden-case manifest defines realistic future cases that should sit beside generated synthetic tasks.
 
 ## Setup
 
 ```bash
-cd <project-dir>
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# Set API keys (names come from config/providers.yaml)
-export ZEN_API_KEY=...         # opencode/Zen-routed models + neutral judge
+# Set keys used by config/providers.yaml when running live providers.
+export ZEN_API_KEY=...
 ```
 
-If your model ids or endpoints differ, edit `config/providers.yaml`. To route
-through a gateway (OpenRouter, an internal proxy), just set `base_url` to the
-gateway and `model` to the gateway's id.
+## Useful Commands
 
-## Run
+Self-check one family:
 
 ```bash
-# everything
-./run.py
-
-# one category, one model
-./run.py --category coding --provider glm-5.2
-
-# tag filter, show full responses
-./run.py --tag finance --show-responses
-
-# preview prompts without calling any API
-./run.py --dry-run
-
-# use a different judge (e.g. one of the models under test)
-./run.py --judge-provider glm-5.2
+.venv/bin/python ./gen_run.py selfcheck reconciliation --seeds 3 --tiers easy med hard
 ```
 
-Output: a rich console report (overall, by-category, head-to-head) plus
-`results/<label>-<ts>.json` and `.md`.
+Inspect a generated case:
 
-## The eval set (25 evals)
-
-- **coding** (5): IRR, weighted average, merge trade ledgers, parse accounting
-  amounts, month-over-month growth — all `unit_test` graded.
-- **data_pipeline** (5): pandas pivot, forward-fill, simple/log returns,
-  dedupe+amendment flagging (all executable), plus a SQL windowed-YTD query.
-- **knowledge** (5): duration vs DV01, LBO waterfall, capital-structure tiers,
-  accrual vs cash, working-capital as a quality signal — rubric graded.
-- **presentations** (4): JSON pitch-deck outline, earnings talking points, JSON
-  tear sheet, investment-committee memo.
-- **reasoning** (6): WACC, DCF intrinsic value, diluted EPS (treasury-stock),
-  bond pricing, PEG, CAPM — numeric.
-
-## Fairness notes
-
-- The judge is **separate** from the models under test (defaults to OpenAI
-  `gpt-4o-mini`). A model judging itself is biased; keep them apart or rotate.
-- `temperature` defaults to **0** for reproducibility.
-- Coding evals execute model-generated code in a subprocess with a timeout.
-  Don't point this at untrusted models without understanding that risk.
-- Latency is wall-clock from the eval machine — compare deltas, not absolutes.
-
-## Project layout
-
-```
-config/
-  providers.yaml        # model + judge endpoints (edit me)
-  evals/*.yaml          # the 25 evals
-evaluator/
-  providers.py          # OpenAI-compatible client + config loading
-  evals.py              # eval schema + loader
-  grading.py            # all graders + LLM judge
-  runner.py             # concurrent execution + result objects
-  report.py             # summary tables + JSON/MD reports
-run.py                  # CLI entrypoint
-results/                # generated reports and run outputs
-results/traces/         # raw traces (gitignored)
+```bash
+.venv/bin/python ./gen_run.py sample reconciliation --tier hard --seed 2 --files
 ```
 
-## Adding evals
+Emit task cards and the capability map:
 
-Append a block to any `config/evals/*.yaml`:
-
-```yaml
-  - id: my_eval
-    name: Something finance-y
-    tags: [credit]
-    prompt: |
-      ...
-    grading:
-      type: unit_test        # or numeric / json_schema / contains / exact / rubric
-      test_code: |           # for unit_test
-        assert ...
+```bash
+.venv/bin/python ./gen_run.py cards --out results/eval-cards
 ```
+
+Emit the operating-system manifest:
+
+```bash
+.venv/bin/python ./gen_run.py manifest --profile pilot --out results/eval-operating-system
+```
+
+Emit the golden-case manifest:
+
+```bash
+.venv/bin/python ./gen_run.py goldens --out results/golden-cases
+```
+
+Run a traced provider comparison:
+
+```bash
+.venv/bin/python ./gen_run.py run \
+  --profile pilot \
+  --seeds 4 \
+  --attempts 1 \
+  --trace \
+  --label pilot
+```
+
+For a more publication-grade run, use more seeds, more attempts, and traces:
+
+```bash
+.venv/bin/python ./gen_run.py run \
+  --profile release \
+  --seeds 12 \
+  --attempts 3 \
+  --trace \
+  --label release
+```
+
+## How To Read Results
+
+Do not read one blended score as the whole story. Look at:
+
+- Pass rate by family.
+- Pass rate by difficulty.
+- Failure mix by provider.
+- Trace evidence for failed agentic tasks.
+- Confidence intervals, especially when sample size is small.
+- Whether repeated attempts reveal flaky behavior.
+
+A model can be strong overall and still brittle in a specific finance workflow. That is the point of running these evals.
+
+## Known Limits
+
+- Most current tasks are generated synthetic cases, not real company files.
+- Self-check proves the grader accepts the known answer; it does not prove the task is realistic.
+- Agentic failures can come from the model, the opencode scaffold, file permissions, or artifact handling.
+- `rolling_forecast` has been flagged as needing golden-case review before strong public claims.
+- The golden-case layer is a manifest today; active golden cases still need source artifacts and calibrated grading.

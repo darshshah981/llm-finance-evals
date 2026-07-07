@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
+from gen.failure_taxonomy import classify_failure
 from gen.grade import grade_instance
 from gen.opencode_backend import OpencodeClient, opencode_agentic, opencode_run
 from gen.sandbox import solve_agentic
@@ -26,6 +27,7 @@ class InstResult:
     seed: int
     checker: str
     mode: str
+    attempt: int = 0
     # per-model factual grade
     grades: dict = field(default_factory=dict)        # provider -> {score, passed, detail}
     responses: dict = field(default_factory=dict)     # provider -> str (artifact or text)
@@ -33,6 +35,7 @@ class InstResult:
     latencies: dict = field(default_factory=dict)     # provider -> ms
     errors: dict = field(default_factory=dict)
     traces: dict = field(default_factory=dict)        # provider -> trace path
+    failures: dict = field(default_factory=dict)      # provider -> failure classification
 
 
 def _solve(client, inst, trace_dir: str | Path | None = None):
@@ -114,15 +117,18 @@ def run_instances(instances, clients, judge=None, workers=4, progress=None,
                 (provider_trace / "latency_ms.txt").write_text(f"{lat:.3f}")
 
         grades = {}
+        failures = {}
         for name in clients:
             if per_err[name]:
                 grades[name] = {"score": 0.0, "passed": False, "detail": "", "error": per_err[name]}
             else:
                 g = grade_instance(inst, per_output[name])
                 grades[name] = {"score": g.score, "passed": g.passed, "detail": g.detail}
+            failures[name] = classify_failure(inst, grades[name], per_err[name], per_output[name]).to_dict()
             if inst_trace:
                 provider_trace = inst_trace / _safe(name)
                 (provider_trace / "grade.json").write_text(json.dumps(grades[name], indent=2))
+                (provider_trace / "failure.json").write_text(json.dumps(failures[name], indent=2))
 
         pairwise = None
         if inst.checker_cfg.get("also_pairwise") and judge is not None:
@@ -135,9 +141,11 @@ def run_instances(instances, clients, judge=None, workers=4, progress=None,
 
         res = InstResult(
             family=inst.family, difficulty=inst.difficulty, seed=inst.seed,
+            attempt=getattr(inst, "attempt", 0),
             checker=inst.checker, mode=inst.mode,
             grades=grades, responses=per_output, pairwise=pairwise,
             latencies=per_lat, errors=per_err,
+            failures=failures,
             traces={name: str(inst_trace / _safe(name)) for name in clients} if inst_trace else {},
         )
         if progress is not None:
@@ -165,6 +173,7 @@ def _write_instance_trace(trace_root: Path, idx: int, inst) -> Path:
         "family": inst.family,
         "difficulty": inst.difficulty,
         "seed": inst.seed,
+        "attempt": getattr(inst, "attempt", 0),
         "checker": inst.checker,
         "mode": inst.mode,
         "system": inst.system,
