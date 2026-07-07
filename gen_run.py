@@ -42,9 +42,13 @@ from rich.table import Table
 from evaluator.providers import Client, load_judge, load_providers
 from gen.base import all_families, autoload
 from gen.comparators import compare_records
+from gen.eval_os import RUN_PROFILES, build_manifest, manifest_markdown
 from gen.grade import grade_instance
+from gen.goldens import golden_manifest, golden_markdown
 from gen.opencode_backend import OpencodeClient
 from gen.runner import run_instances
+from gen.statistics import reliability_markdown, summarize_reliability
+from gen.task_cards import all_task_cards, cards_markdown, capability_map
 
 console = Console()
 autoload()
@@ -141,6 +145,9 @@ def run_cmd(args):
     if args.provider:
         providers = {k: v for k, v in providers.items() if k in args.provider}
     fnames = args.family or list(all_families().keys())
+    if args.attempts < 1:
+        console.print("[red]--attempts must be at least 1.[/red]")
+        return 2
     if not providers or not fnames:
         console.print("[red]No providers or families selected.[/red]")
         return 2
@@ -167,12 +174,16 @@ def run_cmd(args):
         fam = all_families()[fn]
         for tier in args.tiers:
             for s in range(args.seeds):
-                instances.append(fam.generate(s, tier))
+                for attempt in range(args.attempts):
+                    inst = fam.generate(s, tier)
+                    inst.attempt = attempt
+                    instances.append(inst)
 
     console.print(Panel.fit(
         f"[bold]Generator-based head-to-head[/bold]\n"
         f"providers: {list(clients)}   families: {fnames}\n"
-        f"tiers: {args.tiers}   seeds/family/tier: {args.seeds}   "
+        f"profile: {args.profile}   tiers: {args.tiers}   seeds/family/tier: {args.seeds}   "
+        f"attempts/seed: {args.attempts}   "
         f"-> {len(instances)} instances x {len(clients)} models",
         border_style="cyan"))
 
@@ -194,11 +205,13 @@ def run_cmd(args):
                             workers=args.workers, progress=cb,
                             trace_root=trace_root)
     summarize_and_report(results, list(clients), args.out, args.label,
-                         run_ts=run_ts, trace_root=trace_root)
+                         run_ts=run_ts, trace_root=trace_root,
+                         profile_name=args.profile, attempts=args.attempts)
     return 0
 
 
-def summarize_and_report(results, providers, out_dir, label, run_ts=None, trace_root=None):
+def summarize_and_report(results, providers, out_dir, label, run_ts=None, trace_root=None,
+                         profile_name="pilot", attempts=1):
     n = len(results) or 1
     agg = {p: {"pass": 0, "score": 0.0, "lat": 0.0, "n": 0} for p in providers}
     by_fam = defaultdict(lambda: {p: {"pass": 0, "n": 0} for p in providers})
@@ -265,6 +278,7 @@ def summarize_and_report(results, providers, out_dir, label, run_ts=None, trace_
             row = [tier] + [pct(by_tier[tier][p]["pass"], by_tier[tier][p]["n"]) for p in providers]
             t.add_row(*row)
     console.print(t)
+    reliability = summarize_reliability(results, providers)
 
     # write JSON + MD
     out = Path(out_dir)
@@ -273,16 +287,21 @@ def summarize_and_report(results, providers, out_dir, label, run_ts=None, trace_
     base = out / f"{label}-{ts}"
     payload = {
         "summary": {
+            "profile": profile_name,
+            "attempts": attempts,
             "overall": {p: {**agg[p], "wins": wins[p], "ties": ties} for p in providers},
             "by_family": {k: dict(v) for k, v in by_fam.items()},
             "by_tier": {k: dict(v) for k, v in by_tier.items()},
             "trace_root": str(trace_root) if trace_root else None,
+            "reliability": reliability,
+            "capability_map": capability_map(),
         },
         "results": [
             {"family": r.family, "difficulty": r.difficulty, "seed": r.seed,
+             "attempt": r.attempt,
              "checker": r.checker, "grades": r.grades,
              "pairwise": r.pairwise, "latencies": r.latencies,
-             "errors": r.errors, "traces": r.traces}
+             "errors": r.errors, "failures": r.failures, "traces": r.traces}
             for r in results
         ],
     }
@@ -295,8 +314,34 @@ def summarize_and_report(results, providers, out_dir, label, run_ts=None, trace_
     for p in providers:
         a = agg[p]
         lines.append(f"| {p} | {pct(a['pass'], a['n'])} | {a['score']/max(a['n'],1):.2f} | {wins[p]} (+{ties} tie) |")
+    lines.extend([""] + reliability_markdown(reliability))
     base.with_suffix(".md").write_text("\n".join(lines) + "\n")
     console.print(f"\n[cyan]Reports:[/cyan] {base}.json / {base}.md")
+
+
+def write_json_and_md(out_base, payload, markdown):
+    base = Path(out_base)
+    base.parent.mkdir(parents=True, exist_ok=True)
+    base.with_suffix(".json").write_text(json.dumps(payload, indent=2, default=str))
+    base.with_suffix(".md").write_text(markdown)
+    console.print(f"[cyan]Wrote:[/cyan] {base}.json / {base}.md")
+    return 0
+
+
+def cards_cmd(args):
+    cards = {name: card.to_dict() for name, card in sorted(all_task_cards().items())}
+    payload = {"task_cards": cards, "capability_map": capability_map()}
+    return write_json_and_md(args.out, payload, cards_markdown())
+
+
+def goldens_cmd(args):
+    manifest = golden_manifest()
+    return write_json_and_md(args.out, manifest, golden_markdown(manifest))
+
+
+def manifest_cmd(args):
+    manifest = build_manifest(args.profile)
+    return write_json_and_md(args.out, manifest, manifest_markdown(manifest))
 
 
 def main(argv=None):
@@ -323,9 +368,21 @@ def main(argv=None):
     rn.add_argument("--workers", type=int, default=4)
     rn.add_argument("--out", default=str(Path(__file__).resolve().parent / "results"))
     rn.add_argument("--label", default="gen-run")
+    rn.add_argument("--profile", choices=sorted(RUN_PROFILES), default="pilot")
+    rn.add_argument("--attempts", type=int, default=1, help="repeat each generated seed to measure reliability")
     rn.add_argument("--no-pairwise", action="store_true")
     rn.add_argument("--trace", action="store_true", help="capture prompts, inputs, raw outputs, artifacts, errors, and workdirs")
     rn.add_argument("--trace-dir", help="directory for trace artifacts; defaults to results/traces/<label>-<timestamp>")
+
+    cards = sub.add_parser("cards", help="write task cards and capability map")
+    cards.add_argument("--out", default=str(Path(__file__).resolve().parent / "results" / "eval-cards"))
+
+    goldens = sub.add_parser("goldens", help="write golden-case manifest")
+    goldens.add_argument("--out", default=str(Path(__file__).resolve().parent / "results" / "golden-cases"))
+
+    manifest = sub.add_parser("manifest", help="write eval operating-system manifest")
+    manifest.add_argument("--profile", choices=sorted(RUN_PROFILES), default="pilot")
+    manifest.add_argument("--out", default=str(Path(__file__).resolve().parent / "results" / "eval-operating-system"))
 
     args = ap.parse_args(argv)
     if args.cmd == "selfcheck":
@@ -334,6 +391,12 @@ def main(argv=None):
         return sample(args.family, args.tier, args.seed, args.files)
     if args.cmd == "run":
         return run_cmd(args)
+    if args.cmd == "cards":
+        return cards_cmd(args)
+    if args.cmd == "goldens":
+        return goldens_cmd(args)
+    if args.cmd == "manifest":
+        return manifest_cmd(args)
     return 2
 
 

@@ -16,6 +16,7 @@ class TaskInstance:
     system: str
     prompt: str
     mode: str                             # single | agentic
+    attempt: int = 0
     files: dict[str, str] = field(default_factory=dict)   # staged to a workdir
     expected: Any = None                  # exact ground truth
     checker: str = ""                     # records | numeric | json_facts | pairwise
